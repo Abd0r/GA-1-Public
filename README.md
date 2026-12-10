@@ -24,10 +24,10 @@ This repository contains the complete, self-contained, independently verifiable 
 
 Both complete editions are included in [`papers/`](papers/) in Markdown, LaTeX, and compiled PDF formats:
 
-| Edition | Audience | PDF | Markdown | LaTeX Source |
+| Edition | Title & Audience | PDF | Markdown | LaTeX Source |
 | :--- | :--- | :--- | :--- | :--- |
-| **Journal / arXiv Research Edition (16 pp.)** | Number theorists, Diophantine approximation & formal verification researchers | [`GA1_Mahler_Z_Numbers.pdf`](papers/GA1_Mahler_Z_Numbers.pdf) | [`GA1_PAPER.md`](papers/GA1_PAPER.md) | [`GA1_Mahler_Z_Numbers.tex`](papers/GA1_Mahler_Z_Numbers.tex) |
-| **Accessible Companion Edition ("Explained")** | Broader mathematical & CS readers — intuitive explanations, worked examples, and visual guides | [`GA1_Mahler_Z_Numbers_Explained.pdf`](papers/GA1_Mahler_Z_Numbers_Explained.pdf) | [`GA1_PAPER_EXPLAINED.md`](papers/GA1_PAPER_EXPLAINED.md) | [`GA1_Mahler_Z_Numbers_Explained.tex`](papers/GA1_Mahler_Z_Numbers_Explained.tex) |
+| **Version 1 — Journal / arXiv Edition (15 pp.)** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules* — for number theorists & formal verification researchers | [`GA1_Mahler_Z_Numbers.pdf`](papers/GA1_Mahler_Z_Numbers.pdf) | [`GA1_PAPER.md`](papers/GA1_PAPER.md) | [`GA1_Mahler_Z_Numbers.tex`](papers/GA1_Mahler_Z_Numbers.tex) |
+| **Version 2 — Accessible Companion Edition (15 pp.)** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules* — plain-English intuition, worked examples, full step-by-step proofs, and notation glossary | [`GA1_Mahler_Z_Numbers_Explained.pdf`](papers/GA1_Mahler_Z_Numbers_Explained.pdf) | [`GA1_PAPER_EXPLAINED.md`](papers/GA1_PAPER_EXPLAINED.md) | [`GA1_Mahler_Z_Numbers_Explained.tex`](papers/GA1_Mahler_Z_Numbers_Explained.tex) |
 
 ---
 
