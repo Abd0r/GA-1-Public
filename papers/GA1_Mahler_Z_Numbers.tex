@@ -1,7 +1,40 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,hyperref,tikz}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+
+% Keep long amsart abstract cleanly on page 1 under the title
+\makeatletter
+\renewenvironment{abstract}{%
+  \ifx\maketitle\relax
+    \ClassWarning{\@classname}{Abstract should precede
+      \protect\maketitle\space in AMS document classes; reported}%
+  \fi
+  \global\setbox\abstractbox=\vtop \bgroup
+    \normalfont\footnotesize\linespread{0.95}\selectfont
+    \list{}{\labelwidth\z@
+      \leftmargin 0.5pc \rightmargin\leftmargin
+      \listparindent\normalparindent \itemindent\z@
+      \parsep\z@ \@plus\p@
+      \let\fullwidthdisplay\relax
+    }%
+    \item[\hskip\labelsep\scshape\abstractname.]%
+}{%
+  \endlist\egroup
+  \ifx\@setabstract\relax \@setabstracta \fi
+}
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@14\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+    \prevdepth\z@
+  \fi
+}
+\makeatother
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -15,7 +48,7 @@
 \newcommand{\coreS}{\operatorname{core}_S}
 \newcommand{\lean}[1]{\par\nopagebreak\smallskip\noindent{\footnotesize\raggedright\texttt{[Lean: #1]}\par}}
 
-\title[Grounding Algebra 1 (GA-1) \& Mahler's $Z$-Number Problem]{Grounding Algebra 1 (GA-1): Tri-Adic Structure, Symbolic Lattice Annihilators, and Sharp Obstruction Map of Mahler's $Z$-Number Problem}
+\title[Co-Evolutionary Symbolic Lattice Annihilators, Part I (GA-1)]{Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules}
 \author{Syed Abdur Rehman Ali}
 \date{December 10, 2026}
 
@@ -24,19 +57,19 @@
 \begin{abstract}
 We present the unified, machine-verified framework of \textbf{Grounding Algebra 1 (GA-1)} and its \textbf{Benchmark B Closure / Co-Evolutionary Leash} program for Kurt Mahler's 1968 $Z$-number problem ($\{\xi (3/2)^n\} \in [0, 1/2)$ for all $n \ge 0$) and its companion $(3, 4)$ integer-coordinate map ($3 N_{n+1} = 4 N_n + s_n$, halting on $N_n \equiv 1 \pmod 3$). Building upon the foundational Tri-Adic Grounding Space $\mathcal{X}_{2,3,\infty}$ and \textbf{Laws 23--73} ($318$ audited Lean~4 declarations in \texttt{GA1/Audit.lean}), we develop a \textbf{71-module} standalone zero-\texttt{sorry} Lean~4 formalization across Rounds~1--42---relying exclusively on standard axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero \texttt{native\_decide}---achieving four principal advances:
 
-\smallskip
+\vspace{2pt}
 \noindent\textbf{(1) Sharp Complexity \& Universal Seed-Bound Upgrades:} Two-Branch Sharpened Theorem~C raises the universal linear-complexity floor to $L_{\mathrm{lin}}(N)/N \ge 1 - 1/\log_2 3 \approx 0.369070$ (Module~\#44); a 5-line Pigeonhole Multi-Visit theorem raises the block-complexity floor to $\liminf p_b(B)/B \ge \frac{K}{K+1}\log_{3/2}(2) \approx 1.7095(1 - \frac{1}{K+1})$ (Round~41B, Module~\#71, sharpening Theorem~D's $1.5375$); Beatty-clustered dominance proves universal $2^{\Omega(K^2)}$ seed lower bounds for all positive integer and $\mathbb{Z}_{(2)}$-rational $\{K, K+1\}$ orbits (Modules~\#50, \#58; $y_0 \ge 2^{493}$ at $K=200$, $y_0 \ge 2^{2070}$ at $K=400$); and exact dyadic Haar-slope energy conservation ($\le 1/4$) yields full-measure 50/50 \emph{cubic} $2^{\Omega(K^3)}$ seed bounds ($y_0 \ge 2^{1400}$ at $K=200$, Module~\#65).
 
-\smallskip
+\vspace{2pt}
 \noindent\textbf{(2) Structured, Automatic, \& Subshift Exclusions (Zero Subspace Theorem / Zero Adamczewski--Faverjon):} Unconditional general-$q$ Mayer--Vietoris and Sturmian leashes (Modules~\#45--\#48); Converse Rigidity and the Universal 2-Way Dichotomy via sharp $+12/+4/+2$ strict $D$-contractions (Modules~\#56--\#57); elementary zero-log Golden-Ratio Tschakaloff Pad\'e exclusion of \emph{all} eventually-quadratic alternating $\{g_1, g_2\}$ gap words (Modules~\#59--\#60); unified Diophantine-exponent exclusion for $\operatorname{dio}(\varepsilon) > \log_2 3$ (Sturmian, Tribonacci $\approx 2.1915$, Thue--Morse $5/3$) plus height-$1$ Pad\'e exclusion of Thue--Morse over all $\mathbb{Z}_{(2)}$-rational orbits (Module~\#61); \textbf{unconditional exclusion of Rudin--Shapiro $\{K, K+1\}$} ($\operatorname{dio} = 3/2 < \log_2 3$) for all $K \ge 1$ and all positive and $\mathbb{Z}_{(2)}$-rational orbits via $\operatorname{Sym}^2$ bivariate Mahler iteration and a kernel-verified \texttt{ZMod 7} $72 \times 72$ Cramer certificate (Module~\#62); and exact Golden-Mean subshift geometry ($\operatorname{diam}(F_K^{(\mathrm{GM})}) > 1/3$, ultrametric capacity $U_2 = K + \sqrt{K(2K+1)}$, Module~\#66).
 
-\smallskip
+\vspace{2pt}
 \noindent\textbf{(3) Uncountable Positive-Entropy \& Stretched-Exponential Exclusions (Strictly Beating Schlickewei's 1977 $p$-Adic Subspace Theorem):} First uncountable positive-entropy exclusion $\Omega_{\mathrm{sparse}}(K)$ ($K \ge 2$, entropy $\ge 1/3$ bit/step), unconditional power-saving density zero ($\le 4(2^M)^{1/K}$), exact Mahler $Z$-number reduction ($K \ge 3$, tail $\le 9/19 < 1/2$), $3$-adic backward disjointness ($\widetilde{E}_K^{(3)} \cap \mathbb{Z} = \emptyset$), and 6-line exact $2$-adic/$3$-adic reciprocity (Module~\#63); a Sparse Annihilator Ladder from $2$-term height-$1$ binomials ($r > 1.3727$, $\Omega_{\mathrm{staircase}, 2}$, Module~\#67) through $34$-term height-$3$ \texttt{family\_129\_m34} ($r > 1.2905$, \texttt{geom 1.30}, $\Omega_{\mathrm{staircase}, 34}$ disjoint from both $\Omega_{\mathrm{sparse}}$ and $\Omega_{\mathrm{staircase}, 2}$, Module~\#69), shattering $\sqrt{\log_2 3} = 1.2590$ to $r = 1.250$ and yielding the Uniform Symbolic Lattice Annihilator Theorem for all $r > 1$; and the \textbf{Co-Evolving $\ell_1$-Ball Symbolic Lattice Annihilator} (Module~\#68) via a 5-line discrete telescoping-pigeonhole volume-surplus proof, polynomial Siegel height ($\|c\|_\infty \le L_k^7$), and collision-free automatic $2$-adic non-vanishing without oddness---unconditionally excluding stretched-exponential staircases $e_k = \lfloor 2^{k^\beta} \rfloor$ for all $\beta \in (1/2, 1)$ and $2^{A\sqrt{k}}$ ($A > 9.31$, improved to $\sim 5.0$), strictly surpassing Schlickewei's 1977 $p$-adic Subspace Theorem where $e_{k+1}/e_k \to 1$.
 
-\smallskip
+\vspace{2pt}
 \noindent\textbf{(4) Exact Sharp Obstruction Map of the Remaining 50/50 Wall ($\beta \le 1/2$):} We prove information-theoretic tightness of $\beta = 1/2$ via a 5-line Petridis--Pl\"unnecke--Ruzsa lower bound ($|\mathcal{S}| \ge |h E_a|/P^h$, Round~40), formalize Theorem~1B's state-entropy obstruction, exact $D_{\mathrm{lin}}(r)$ and $D_{\mathrm{chord}}(r)$, full-$M_n$ reciprocity, and Law~72~\S4's band no-splitting identity (Module~\#70), establish the Exact Sharp Duality Identity $L_n(w)/3^T = x_0(w)/2^T + C(w)/(2^T 3^T)$ with exact minimal survivors $y_{\min}(K, N)$ through $N = 200$ and the Generalized Degree-$d$ Contrapositive Collapse ($\Delta = (b - 6 a y_0)^2 = \square$, Round~42, Module~\#71), and catalogue a complete $26$-paradigm closed-barrier taxonomy.
 
-\smallskip
+\vspace{2pt}
 \noindent\textbf{Status:} \emph{We do not claim a proof of Mahler's full 1968 $Z$-number conjecture.} The remaining shift-invariant positive-entropy 50/50 wall ($\beta \le 1/2$) remains \textbf{open} and is unconditionally shown to be equivalent to Mahler's 1968 $Z$-number conjecture for all $K \ge 3$ (Module~\#63).
 \end{abstract}
 
@@ -66,7 +99,7 @@ Table~\ref{tab:summary} summarizes the complete classification achieved across t
 \label{tab:summary}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{5.5cm}p{2.3cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
 \toprule
 \textbf{Theorem / Itinerary Class} & \textbf{Status} & \textbf{Exact Mechanism / Witness} & \textbf{Verification} \\
 \midrule
@@ -106,7 +139,7 @@ Tightness of $\beta=1/2$, State-Entropy, Sharp Duality, Degree-$d$ Collapse & \t
 ]
   \draw[->, thick] (0,0,0) -- (4.8,0,0) node[right, font=\small] {$v_2(n)$ (Glide)};
   \draw[->, thick] (0,0,0) -- (0,5.2,0) node[right, font=\small] {$v_3(n)$ (Altitude $a_k$)};
-  \draw[->, thick] (0,0,0) -- (0,0,4.0) node[above, font=\small] {$\operatorname{core}_6(n) = G_k$};
+  \draw[->, thick] (0,0,0) -- (0,0,4.0) node[above left=1pt, font=\small] {$\operatorname{core}_6(n) = G_k$};
 
   \fill[red!10, opacity=0.65] (0,0,0.6) -- (4.4,0,0.6) -- (4.4,4.0,0.6) -- (0,4.0,0.6) -- cycle;
   \draw[red!65!black, dashed] (0,0,0.6) -- (4.4,0,0.6) -- (4.4,4.0,0.6) -- (0,4.0,0.6) -- cycle;
@@ -132,7 +165,7 @@ Tightness of $\beta=1/2$, State-Entropy, Sharp Duality, Degree-$d$ Collapse & \t
   \fill[teal!80!black] (p2) circle (2.2pt);
   \node[teal!80!black, font=\scriptsize, below right=2pt, align=left] at (p2) {$(4,0,5)$\\(2 Glides: $\Delta v_2=+4, \Delta v_3=-2$)};
   \fill[red!80!black] (p3) circle (2.5pt);
-  \node[red!80!black, font=\scriptsize, below left=2pt] at (p3) {$(0,4,1)$ HALT};
+  \node[red!80!black, font=\scriptsize, above=6pt, xshift=14pt] at (p3) {$(0,4,1)$ HALT};
 \end{tikzpicture}
 \caption{3D Tri-Adic Grounding Space $\mathcal{X}_{2,3,\infty} = (v_2, v_3, \operatorname{core}_6)$ illustrating Seed~$6$'s trajectory: Glides preserve $\operatorname{core}_6$, Shocks reset to $v_2 = 0$, and $G \equiv 1 \pmod 6$ triggers Core Collapse.}
 \label{fig:triadic3d}
@@ -146,7 +179,7 @@ Infinite GA-1 $(3,4)$ survivors are in bijection with $\mathcal{Z}_{4/3}^{\mathr
 By $3$-adic LTE ($v_3(4^a - 1) = 1 + v_3(a)$), the phase plane $(b, c) = (1 + v_3(a), v_3(G+1))$ partitions Shock-to-Shock steps into Above-Diagonal, Below-Diagonal, and the Resonance Tunnel ($c = b, w = m$), with strict lexicographic descent on $(a, c)$ off-tunnel (Laws~26--28) and Mod-9 Resonance Slingshot $\Delta_9 \in \{0, 3, 6\}$ (Law~29). Spacetime mass $\mu_k = 3^{a_k} G_k$ obeys $\mu_{k+1} > \mu_k$ (ruling out all positive cycles) and $\mu_K < (4/3)^{A_K}(\mu_0 + 3)$ (Law~30), accompanied by $2$-adic bit-lock $3^{a_{\mathrm{next}}} G_{\mathrm{next}} \equiv 1 \pmod{4^{a_k}}$ (Law~31), exact $1/2$ survival measure cancellation (Law~32), shock quotient teleportation (Law~33), data-rate budget $(4/3)(2/3) = 8/9 < 1$ (Law~34), cumulative coupling $3^{B_K} G_K = 4^{A_K} G_0 + T_K$ with Zero-Middle injectivity (Laws~35--36A), Shock-Hankel curvature trichotomy (Law~36B), seed-lift branch tracker $G_0' = G_0 + c \cdot 3^{B_K}$ (Law~37), and base-$4$ carry-entropy transducer $c_4(3X, X) = (s_4(U_k) + 1)/3$ (Law~38). \lean{GA1.PhasePlane.law26\_phase\_plane..law29\_mod9\_slingshot; GA1.TriAdic.law30a\_mass\_strict\_mono..law34\_data\_rate\_budget; GA1.Coupling.law35\_cumulative\_coupling..law38b\_shock\_carry\_entropy}
 \end{theorem}
 
-\subsection{Bi-Local Convergence, Subspace Bridges, \& Native Base-$3/2$ Laws (Laws~39--73)}
+\subsection{Bi-Local Convergence, Subspace Bridges, \& Native Base-\texorpdfstring{$3/2$}{3/2} Laws (Laws~39--73)}
 
 \begin{figure}[htbp]
 \centering
@@ -182,7 +215,7 @@ In native base-$3/2$ coordinates ($2 g_{n+1} = 3 g_n + \delta_n$):
 \lean{GA1.Mahler32BiLocal..GA1.Mahler32AffineRigidity; GA1/Audit.lean (318 declarations)}
 \end{theorem}
 
-\section{Co-Evolutionary Leash, Sharp Complexity Floors, \& Universal $2^{\Omega(K^2)} / 2^{\Omega(K^3)}$ Seed Bounds}
+\section{Co-Evolutionary Leash, Sharp Complexity Floors, \& Universal \texorpdfstring{$2^{\Omega(K^2)} / 2^{\Omega(K^3)}$}{2\textasciicircum Omega(K\textasciicircum 2) / 2\textasciicircum Omega(K\textasciicircum 3)} Seed Bounds}
 
 \subsection{Three-Layer Filtration \& Sharpened Theorem~C (Module~\#44)}
 
@@ -218,7 +251,7 @@ sharpening Theorem~D's $1.5375$ floor for all $K \ge 9$.
 Among the first $p_b(B) + 1$ block positions, Pigeonhole gives two indices $m_1 < m_2 \le p_b(B)$ sharing the same length-$B$ gap block. Their elapsed times satisfy $T_{m_2} \le (K+1) p_b(B)$, while their future binary words agree for at least $B K$ steps. Hence $2^{B K} \mid (y_{T_{m_2}} - y_{T_{m_1}})$ with $0 < y_{T_{m_2}} - y_{T_{m_1}} < (y_0 + 1)(3/2)^{(K+1) p_b(B)}$. Taking logarithms as $B \to \infty$ gives $B K \log 2 \le (K+1) p_b(B) \log(3/2) + O(1)$.
 \end{proof}
 
-\subsection{Universal $2^{\Omega(K^2)}$ Positive \& Rational Seed Bounds and Full-Measure Cubic $2^{\Omega(K^3)}$ Seed Bounds (Modules~\#49, \#50, \#58, \#65)}
+\subsection{Universal \texorpdfstring{$2^{\Omega(K^2)}$}{2\textasciicircum Omega(K\textasciicircum 2)} Positive \& Rational Seed Bounds and Full-Measure Cubic \texorpdfstring{$2^{\Omega(K^3)}$}{2\textasciicircum Omega(K\textasciicircum 3)} Seed Bounds (Modules~\#49, \#50, \#58, \#65)}
 
 Using pure-integer Beatty anchors $t(c) = \lfloor c p / N_0 \rfloor$ ($p = T(N_0), N_0 = P + C$), the universal oscillation bound $4(\delta(b) - \delta(a)) \le N_0^2$ ($D = \lfloor (N_0 + 3)/4 \rfloor$), and sharp wrap-around row counting $|S_{\mathrm{nz}}| \le P(m + D)$ removes all $q$-band structure assumptions.
 
@@ -261,7 +294,7 @@ eliminating \texttt{chirp8} and \texttt{geom r = 1.3} (Module~\#52); (iii) $M = 
 
 \section{Structured, Automatic, \& Subshift Exclusions (Zero Subspace Theorem / Zero Adamczewski--Faverjon)}
 
-\subsection{Unconditional Mayer--Vietoris $q$-Band Leash \& Universal 2-Way Dichotomy (Modules~\#45--\#48, \#56--\#57)}
+\subsection{Unconditional Mayer--Vietoris \texorpdfstring{$q$}{q}-Band Leash \& Universal 2-Way Dichotomy (Modules~\#45--\#48, \#56--\#57)}
 
 \begin{theorem}[Unconditional General-$q$ Leash \& Universal 2-Way Dichotomy, Modules~\#45--\#48, \#56--\#57]\label{thm:qband-dichotomy}\leavevmode
 \begin{enumerate}
@@ -271,14 +304,14 @@ eliminating \texttt{chirp8} and \texttt{geom r = 1.3} (Module~\#52); (iii) $M = 
 \lean{GeneralizedRowspaceExclusionTheorems.unconditional\_q\_band\_sliding\_window\_leash; ShortestVectorDichotomyAndRationalExclusionTheorems.universal\_two\_way\_dichotomy, rational\_orbit\_stabilization\_of\_two\_scales}
 \end{theorem}
 
-\subsection{Eventually-Quadratic $\{g_1, g_2\}$, $\operatorname{dio} > \log_2 3$, Thue--Morse, \& Rudin--Shapiro (Modules~\#59--\#62)}
+\subsection{Eventually-Quadratic \texorpdfstring{$\{g_1, g_2\}$}{\{g1, g2\}}, \texorpdfstring{$\operatorname{dio} > \log_2 3$}{dio > log2(3)}, Thue--Morse, \& Rudin--Shapiro (Modules~\#59--\#62)}
 
 \begin{theorem}[Golden-Ratio Tschakaloff Pad\'e Exclusion of All Eventually-Quadratic $\{g_1, g_2\}$ Words, Modules~\#59--\#60]\label{thm:tschakaloff}
 At Fibonacci degrees $(d_1, d_2) = (3k, 5k)$, the general-argument Tschakaloff series $T_q(\sigma (2/3)^L)$ ($q = (2/3)^M$, $M, L \ge 1$, $\sigma \in \{\pm 1\}$) has clearing exponent $D_{\mathrm{exp}} = M(17k^2 - k) + 5Lk$ and exact remainder $2$-adic valuation $V_{\mathrm{exp}} = M(55k^2 + 5k)/2 + L(8k+1)$. Because $2^{55} > 2 \cdot 3^{34}$ and $2^{16} > 3^{10}$ (zero real logarithms), $T_q(\sigma(2/3)^L)$ is $2$-adically irrational with effective height lower bound. Consequently, \emph{every} eventually-quadratic alternating $\{g_1, g_2\}$ ($g_1 \ne g_2$) gap word with $T(x_k) = M\binom{k+1}{2} + c k + d$ ($k \ge k_0$, arbitrary finite prefix)---including \texttt{V\_sqrt\_balanced} and the minimal half-rate family $M = a K(K+1)/2$---is unconditionally excluded from all positive $3/2$-orbits and all $\mathbb{Z}_{(2)}$-rational orbits. \lean{TschakaloffGeneralQuadraticWordsTheorems.tschakaloff\_general\_z\_2adic\_irrational, eventually\_quadratic\_gap\_word\_no\_rational\_orbit, eventually\_quadratic\_gap\_word\_no\_positive\_orbit}
 \end{theorem}
 
 \begin{theorem}[Diophantine Exponent $\operatorname{dio}(\varepsilon) > \log_2 3$ \& Height-$1$ Pad\'e Thue--Morse Exclusion, Module~\#61]\label{thm:dio-tm}
-Every itinerary with $\operatorname{dio}(\varepsilon) > \log_2 3$ admits no positive $3/2$-orbit (zero-log proof), concretely excluding Sturmian, Tribonacci ($\operatorname{dio} \approx 2.1915 > 2$, for every positive gap coding $g : \mathrm{Fin}\, 3 \to \mathbb{N}$), and Thue--Morse ($\operatorname{dio} \ge 5/3$, $\forall K \ge 1$). Moreover, the height-$1$ sub-diagonal Pad\'e identity $(1 + w^{2^n}) P_{n+2}(w) - P_n(w) = P_n(w) w^{2^{n+1}}(-2 + w^{2^{n+1}})$ for $P_n(w) = \prod_{j<n}(1 - w^{2^j})$ at $w = (2/3)^{2K+1}$ unconditionally excludes Thue--Morse $\{K, K+1\}$ from all $\mathbb{Z}_{(2)}$-rational orbits for every $K \ge 1$. \lean{DiophantineExponentAndThueMorseExclusionTheorems.diophantine\_exponent\_gt\_log2\_three\_no\_positive\_orbit, tribGap\_no\_positive\_orbit, thueMorse\_gap\_no\_rational\_orbit}
+Every itinerary with $\operatorname{dio}(\varepsilon) > \log_2 3$ admits no positive $3/2$-orbit (zero-log proof), concretely excluding Sturmian, Tribonacci ($\operatorname{dio} \approx 2.1915 > 2$, for every positive gap coding $g : \mathrm{Fin}\, 3 \to \mathbb{N}$), and Thue--Morse ($\operatorname{dio} \ge 5/3$, $\forall K \ge 1$). Moreover, the height-$1$ sub-diagonal Pad\'e identity $(1 + w^{2^n}) P_{n+2}(w) - P_n(w) = P_n(w) w^{2^{n+1}}(-2 + w^{2^{n+1}})$ for $P_n(w) = \prod_{j<n}(1 - w^{2^j})$ at $w = (2/3)^{2K+1}$ unconditionally excludes Thue--Morse $\{K, K+1\}$ from all $\mathbb{Z}_{(2)}$-rational orbits for every $K \ge 1$. \lean{DiophantineExponentAndThueMorseExclusionTheorems.\allowbreak diophantine\_exponent\_gt\_log2\_three\_no\_positive\_orbit, tribGap\_no\_positive\_orbit, thueMorse\_gap\_no\_rational\_orbit}
 \end{theorem}
 
 \begin{theorem}[Unconditional Rudin--Shapiro $\{K, K+1\}$ Exclusion via $\operatorname{Sym}^2$ Bivariate Mahler, Module~\#62]\label{thm:rudin-shapiro}
@@ -304,14 +337,14 @@ strictly smaller than $\operatorname{diam}(F_K)$ yet never crossing $1/3$.
 \lean{GoldenMeanSubshiftExactTheorems.goldenMean\_diam\_exact, goldenMean\_diam\_gt\_one\_third, gm\_capacity\_quadratic, gm\_capacity\_K4\_exact, psi1\_closed\_form, embedGM\_injective}
 \end{theorem}
 
-\section{Uncountable Positive-Entropy \& Stretched-Exponential Exclusions (Beating Schlickewei's 1977 $p$-Adic Subspace Theorem)}
+\section{Uncountable Positive-Entropy \& Stretched-Exponential Exclusions (Beating Schlickewei's 1977 \texorpdfstring{$p$}{p}-Adic Subspace Theorem)}
 
-\subsection{Positive-Entropy Exclusion $\Omega_{\mathrm{sparse}}$, Density Zero, Mahler Bridge, \& Reciprocity (Module~\#63)}
+\subsection{Positive-Entropy Exclusion \texorpdfstring{$\Omega_{\mathrm{sparse}}$}{Omega\_sparse}, Density Zero, Mahler Bridge, \& Reciprocity (Module~\#63)}
 
 \begin{theorem}[Uncountable Positive-Entropy Exclusion, Power-Saving Density Zero, Mahler $Z$-Number Reduction, \& Exact Reciprocity, Module~\#63]\label{thm:mod63}\leavevmode
 \begin{enumerate}
 \item \textbf{Positive-Entropy Exclusion ($\Omega_{\mathrm{sparse}}(K)$, $K \ge 2$):} Fixing disjoint constant-$K$ blocks $[4^{k+1}, 2\cdot 4^{k+1})$, $\Omega_{\mathrm{sparse}}(K)$ has $\ge 2^{N/3}$ distinct length-$N$ prefixes (strictly positive lower topological entropy $\ge 1/3$ bit/step, upper entropy $1$ bit/step), yet admits no positive $3/2$-orbit. Thus the true obstruction is \emph{shift-invariance + positive entropy}, not positive entropy alone.
-\item \textbf{Unconditional Power-Saving Density Zero ($K \ge 1$):} $\#(\{K, K+1\}\text{-survivors in } [1, 2^M]) \le 2^{M/K + 2} = 4 \cdot (2^M)^{1/K}$.
+\item \textbf{Unconditional Power-Saving Density Zero ($K \ge 1$):} The number of $\{K, K+1\}$-survivors in $[1, 2^M]$ is at most $2^{M/K + 2} = 4 \cdot (2^M)^{1/K}$.
 \item \textbf{Exact Mahler $Z$-Number Reduction ($K \ge 3$) \& Sharp $K = 1$ Witness:} Every positive $\{K, K+1\}$ orbit with $K \ge 3$ produces an explicit Mahler $Z$-number $\xi = y_0 + \frac{1}{3}\sum \varepsilon_j (2/3)^j$ with uniform tail bound $0 \le r_t \le 9/19 < 1/2$, while $K = 1$ admits the constant negative-integer witness $v_n = -1, \delta_n = 0$.
 \item \textbf{$3$-Adic Backward Disjointness ($K \ge 2$):} $\widetilde{E}_K^{(3)} \cap \mathbb{Z} = \emptyset$.
 \item \textbf{6-Line Exact $2$-Adic/$3$-Adic Reciprocity \& Floors:} With $A_t = (2^{-t} C_t \bmod 3^t)$ and $B_t = (-3^{-t} C_t \bmod 2^t)$,
@@ -322,7 +355,7 @@ strictly smaller than $\operatorname{diam}(F_K)$ yet never crossing $1/3$.
 \lean{PositiveEntropyDensityZeroAndMahlerBridgeTheorems.omegaSparse\_no\_positive\_orbit, omegaSparse\_exponential\_prefixes, surviving\_seeds\_card\_le\_pow, gap\_orbit\_implies\_mahler\_Z\_number, no\_biinfinite\_integer\_gap\_orbit\_of\_K\_ge\_2, exact\_two\_three\_reciprocity, sharpened\_3adic\_negative\_floor}
 \end{theorem}
 
-\subsection{The Sparse Annihilator Ladder: $r > 1.3727 \to 1.2905 \to 1.250 \to \forall r > 1$ (Modules~\#67, \#69 \& Round~38)}
+\subsection{The Sparse Annihilator Ladder: \texorpdfstring{$r > 1.3727 \to 1.2905 \to 1.250 \to \forall r > 1$}{r > 1.3727 -> 1.2905 -> 1.250 -> all r > 1} (Modules~\#67, \#69 \& Round~38)}
 
 \begin{theorem}[Sparse Annihilator Ladder \& Disjoint Full-Entropy Staircase Classes, Modules~\#67 \& \#69 + Round~38]\label{thm:ladder}
 For any strictly increasing switch sequence $(e_j)$ and $S(w) = \sum_{j \ge 1} (-1)^j w^{e_j}$ at $w = 2/3$:
@@ -334,7 +367,7 @@ For any strictly increasing switch sequence $(e_j)$ and $S(w) = \sum_{j \ge 1} (
 \lean{SparseBinomialStaircaseExclusionTheorems.geom\_ratio\_ge\_138\_gap\_word\_no\_positive\_orbit, omegaStaircase2\_disjoint\_from\_omegaSparse; SparseFamily129Geom130ExclusionTheorems.geom\_130\_no\_positive\_orbit, omegaStaircase34\_disjoint\_from\_omegaSparse, omegaStaircase34\_disjoint\_from\_omegaStaircase2}
 \end{theorem}
 
-\subsection{Co-Evolving $\ell_1$-Ball Symbolic Lattice Annihilator \& Stretched-Exponential Exclusion (Module~\#68)}
+\subsection{Co-Evolving \texorpdfstring{$\ell_1$}{l1}-Ball Symbolic Lattice Annihilator \& Stretched-Exponential Exclusion (Module~\#68)}
 
 When $e_{k+1}/e_k = 1 + \delta_k \to 1$, Schlickewei's 1977 $p$-adic Subspace Theorem fails because the local dimension $L_k \sim \frac{\ln 4.1}{\delta_k} \to \infty$ violates fixed-dimension hypotheses. Replacing the $L_\infty$-box ($2^{O(L \log L)}$) by the \textbf{co-evolving $\ell_1$-ball} $B_1(K_k) = \{a \in \Lambda_0 : \|a\|_1 \le 2 K_k\}$ shaves off the $\log L_k$ factor to $2^{O(L_k)}$.
 
@@ -348,7 +381,7 @@ When $e_{k+1}/e_k = 1 + \delta_k \to 1$, Schlickewei's 1977 $p$-adic Subspace Th
 \lean{CoEvolvingL1BallStretchedExpExclusionTheorems.discrete\_telescoping\_volume\_surplus, l1\_ball\_shift\_injection\_step, siegel\_poly\_height\_theta\_seven\_eighths\_exists, sparse\_annihilator\_unique\_tail\_bound, coevolving\_l1\_annihilator\_KK1\_no\_rational\_orbit, coevolving\_l1\_annihilator\_KK1\_no\_positive\_orbit}
 \end{theorem}
 
-\section{Exact Sharp Obstruction Map of the Remaining 50/50 Wall ($\beta \le 1/2$)}
+\section{Exact Sharp Obstruction Map of the Remaining 50/50 Wall (\texorpdfstring{$\beta \le 1/2$}{beta <= 1/2})}
 
 \begin{figure}[htbp]
 \centering
@@ -368,7 +401,7 @@ When $e_{k+1}/e_k = 1 + \delta_k \to 1$, Schlickewei's 1977 $p$-adic Subspace Th
 \label{fig:architecture}
 \end{figure}
 
-\subsection{Information-Theoretic Tightness of $\beta = 1/2$ (Round~40)}
+\subsection{Information-Theoretic Tightness of \texorpdfstring{$\beta = 1/2$}{beta = 1/2} (Round~40)}
 
 \begin{theorem}[5-Line Petridis--Pl\"unnecke--Ruzsa Lower Bound, Round~40]\label{thm:ppr}
 For any finite support $\mathcal{S} \subset [0, D_k]$ satisfying $|\mathcal{P}(\mathcal{S})| < |\mathcal{S}|$, any integer $P > D/(1-D)$, and any $h \ge 1$, pigeonholing into $P$ bins yields $|\mathcal{S}' + E_a| < P |\mathcal{S}'|$, so Petridis's (2012) Pl\"unnecke--Ruzsa inequality forces
@@ -378,7 +411,7 @@ For any finite support $\mathcal{S} \subset [0, D_k]$ satisfying $|\mathcal{P}(\
 Hence $|\mathcal{S}| \ge 2^{\Omega(1/\delta_k)}$ for $\beta > 1/2$ (proving Theorem~\ref{thm:stretched-exp} is information-theoretically tight), while below $\beta = 1/2$ (including quasi-polynomial $2^{(\log k)^2}$ and \texttt{Cubic gap} $e_k = \binom{k+1}{3}$, where Hua's $h = 3$ gives $|\mathcal{S}| \ge \Omega(e_k^{5/6-\varepsilon})$ and $\Omega(e_k)$ positive density), $\mathcal{S}$ saturates $[0, D_k]$.
 \end{theorem}
 
-\subsection{State-Entropy, Exact Discrepancies, Sharp Duality, \& Generalized Degree-$d$ Collapse (Modules~\#70--\#71)}
+\subsection{State-Entropy, Exact Discrepancies, Sharp Duality, \& Generalized Degree-\texorpdfstring{$d$}{d} Collapse (Modules~\#70--\#71)}
 
 \begin{theorem}[State-Entropy, Exact $D_{\mathrm{lin}}/D_{\mathrm{chord}}$, Full-$M_n$ Reciprocity, \& Law~72~\S4, Module~\#70]\label{thm:mod70}\leavevmode
 \begin{enumerate}
@@ -409,7 +442,7 @@ Combined with $\operatorname{covol}(\Lambda)^{1/D} = \Theta(D^{d-1}/K^d) \to \in
 
 Table~\ref{tab:barriers} records all $26$ independent paradigms audited and rigorously closed across Rounds~1--42, including the Parseval factor-of-$2$ barrier ($\sigma \le s_K/2 < s_K$, Module~\#64), the FLP $1/3 + \varepsilon$ overlap cancellation ($(3/2)^{2K-1} |O_K| \approx 1/4$, Round~41B), the $3$-adic Baker $a/\log a$ gap ceiling (Round~41C), and base-$2$/base-$3$ carry-cascade conservation (Module~\#64, Round~41C).
 
-\begin{longtable}{@{}r p{4.6cm} p{6.8cm} p{2.2cm}@{}}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{6.8cm} >{\raggedright\arraybackslash}p{2.2cm}@{}}
 \caption{Complete 26-Paradigm Closed-Barrier Taxonomy Against the 50/50 Wall.}
 \label{tab:barriers}\\
 \toprule
@@ -467,7 +500,7 @@ Every compiled Lean~4 module across both repositories passes \texttt{lake env le
 \item \textbf{Modules~\#59--\#62:} \texttt{TschakaloffGoldenRatioPadeIrrationalityTheorems} ($17$), \texttt{TschakaloffGeneralQuadraticWordsTheorems} ($17$), \texttt{DiophantineExponentAndThueMorseExclusionTheorems} ($26$), \texttt{RudinShapiroSym2MahlerExclusionTheorems} ($5$).
 \item \textbf{Modules~\#63--\#66:} \texttt{PositiveEntropyDensityZeroAndMahlerBridgeTheorems} ($11$), \texttt{ImpossibilityBarriersAndCapacityTheorems} ($11$), \texttt{FullMeasureCubicSeedBoundAndDyadicEnergyTheorems} ($11$), \texttt{GoldenMeanSubshiftExactTheorems} ($12$).
 \item \textbf{Modules~\#67--\#70:} \texttt{SparseBinomialStaircaseExclusionTheorems} ($18$), \texttt{CoEvolvingL1BallStretchedExpExclusionTheorems} ($18$), \texttt{SparseFamily129Geom130ExclusionTheorems} ($26$), \texttt{StateEntropyObstructionAndReciprocityTheorems} ($16$).
-\item \textbf{Module~\#71:} \texttt{PigeonholeComplexityDualityAndDegreeDCollapseTheorems} ($44$ thms: \texttt{pigeonhole\_block\_complexity\_bound}, \texttt{sharp\_duality\_rat\_identity}, \texttt{meet\_in\_the\_middle\_iff}, \texttt{degree\_d\_contrapositive\_collapse}, \texttt{quadratic\_vanishing\_discriminant\_eq\_sq}, \texttt{base3\_carry\_poly\_exists\_unique}, \texttt{base3\_canonical\_eval\_two\_mono}).
+\item \textbf{Module~\#71:} \texttt{PigeonholeComplexityDualityAndDegreeDCollapseTheorems} ($50$ thms: \texttt{pigeonhole\_block\_complexity\_bound}, \texttt{sharp\_duality\_rat\_identity}, \texttt{meet\_in\_the\_middle\_iff}, \texttt{degree\_d\_contrapositive\_collapse}, \texttt{quadratic\_vanishing\_discriminant\_eq\_sq}, \texttt{base3\_carry\_poly\_exists\_unique}, \texttt{base3\_canonical\_eval\_two\_mono}).
 \end{itemize}
 }
 

@@ -1,12 +1,12 @@
 ---
-title: "Grounding Algebra 1 (GA-1) Explained: An Accessible, Self-Contained Guide to Mahler's Z-Number Problem, Symbolic Lattice Annihilators, and the Sharp 50/50 Obstruction Map"
+title: "Co-Evolutionary Symbolic Lattice Annihilators for Mahler's Z-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules"
 author: "Syed Abdur Rehman Ali"
 date: "2026-12-10"
-edition: "Version 2 — Accessible, Self-Contained Companion Edition"
+edition: "Version 2 — Accessible, Self-Contained Companion Edition (GA-1 Project)"
 scope: "Foundational GA-1 Laws 23–73 (318 audited declarations) & Benchmark B Closure Rounds 1–42 (71 Lean 4 Modules, Zero sorry, Standard Axioms Only)"
 ---
 
-# Grounding Algebra 1 (GA-1) Explained: An Accessible, Self-Contained Guide to Mahler's $Z$-Number Problem, Symbolic Lattice Annihilators, and the Sharp 50/50 Obstruction Map
+# Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules
 
 **Author:** Syed Abdur Rehman Ali  
 **Date:** December 10, 2026  

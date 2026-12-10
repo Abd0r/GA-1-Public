@@ -54,8 +54,8 @@
 \newcommand{\core}{\operatorname{core}_6}
 \newcommand{\lean}[1]{\par\nopagebreak\smallskip\noindent{\footnotesize\raggedright\texttt{[Lean: #1]}\par}}
 
-\title[Grounding Algebra 1 (GA-1) Explained]{Grounding Algebra 1 (GA-1) Explained:\\[3pt]
-{\normalsize An Accessible, Self-Contained Guide to Mahler's $Z$-Number Problem, Symbolic Lattice Annihilators, and the Sharp 50/50 Obstruction Map}}
+\title[Co-Evolutionary Symbolic Lattice Annihilators, Part I --- Explained]{Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I:\\[3pt]
+{\normalsize A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules}}
 \author{Syed Abdur Rehman Ali}
 \date{December 10, 2026 \\ {\footnotesize (Version 2 --- Accessible, Self-Contained Companion Edition)}}
 
@@ -199,7 +199,7 @@ By \textbf{Theorem~0} (\texttt{GA1.RootEquivalence}), GA-1 keeps Mahler's base-$
 ]
   \draw[->, thick] (0,0,0) -- (4.8,0,0) node[right, font=\small] {$v_2(n)$ (Glide)};
   \draw[->, thick] (0,0,0) -- (0,5.2,0) node[right, font=\small] {$v_3(n)$ (Altitude $a_k$)};
-  \draw[->, thick] (0,0,0) -- (0,0,4.0) node[above, font=\small] {$\core(n) = G_k$};
+  \draw[->, thick] (0,0,0) -- (0,0,4.0) node[above left=1pt, font=\small] {$\core(n) = G_k$};
 
   \fill[red!10, opacity=0.65] (0,0,0.6) -- (4.4,0,0.6) -- (4.4,4.0,0.6) -- (0,4.0,0.6) -- cycle;
   \draw[red!65!black, dashed] (0,0,0.6) -- (4.4,0,0.6) -- (4.4,4.0,0.6) -- (0,4.0,0.6) -- cycle;
@@ -225,7 +225,7 @@ By \textbf{Theorem~0} (\texttt{GA1.RootEquivalence}), GA-1 keeps Mahler's base-$
   \fill[teal!80!black] (p2) circle (2.2pt);
   \node[teal!80!black, font=\scriptsize, below right=2pt, align=left] at (p2) {$(4,0,5)$\\(2 Glides: $\Delta v_2=+4, \Delta v_3=-2$)};
   \fill[red!80!black] (p3) circle (2.5pt);
-  \node[red!80!black, font=\scriptsize, below left=2pt] at (p3) {$(0,4,1)$ HALT};
+  \node[red!80!black, font=\scriptsize, above=6pt, xshift=14pt] at (p3) {$(0,4,1)$ HALT};
 \end{tikzpicture}
 \caption{3D Tri-Adic Grounding Space $\mathcal{X}_{2,3,\infty} = (v_2, v_3, \core)$: Glides preserve $\core$, Shocks reset $v_2 = 0$, and $G \equiv 1 \pmod 6$ triggers Core Collapse.}
 \label{fig:triadic}
@@ -484,7 +484,7 @@ Combined with super-exponential covolume blow-up $\operatorname{covol}(\Lambda)^
 \subsection{Complete 26-Paradigm Closed-Barrier Taxonomy}
 
 {\footnotesize
-\begin{longtable}{@{}r p{4.4cm} p{7.0cm} p{2.2cm}@{}}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{7.0cm} >{\raggedright\arraybackslash}p{2.2cm}@{}}
 \caption{Complete 26-Paradigm Closed-Barrier Taxonomy Against the 50/50 Wall.}
 \label{tab:barriers}\\
 \toprule
@@ -573,7 +573,7 @@ Every compiled Lean~4 module across both repositories passes \texttt{lake env le
 \label{tab:proven-open}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}p{4.6cm}p{2.2cm}p{6.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
 \toprule
 \textbf{Program Component} & \textbf{Status} & \textbf{Exact Scope \& Verification} \\
 \midrule
