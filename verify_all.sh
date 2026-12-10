@@ -26,7 +26,7 @@ case "${1:-}" in
     MODE="audit-only"
     ;;
   "-h"|"--help")
-    sed -n '3,11p' "$0"
+    sed -n '4,12p' "$0"
     exit 0
     ;;
   *)
@@ -123,6 +123,17 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 in_string = True
                 out.append(" ")
                 i += 1
+            elif ch == "'" and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_?!")):
+                # Handle Lean character literals like '"', '\\', '\n' without confusing identifier primes (x')
+                if i + 2 < n and src[i + 1] != "\\" and src[i + 1] != "'" and src[i + 1] != "\n" and src[i + 2] == "'":
+                    out.append("   ")
+                    i += 3
+                elif i + 3 < n and src[i + 1] == "\\" and src[i + 3] == "'":
+                    out.append("    ")
+                    i += 4
+                else:
+                    out.append(ch)
+                    i += 1
             else:
                 out.append(ch)
                 i += 1
@@ -130,9 +141,10 @@ def strip_lean_comments_and_strings(src: str) -> str:
 
 FORBIDDEN_PATTERNS = [
     ("sorry", re.compile(r"\bsorry\b")),
+    ("sorryAx", re.compile(r"\bsorryAx\b")),
     ("admit", re.compile(r"\badmit\b")),
     ("native_decide", re.compile(r"\bnative_decide\b")),
-    ("custom axiom", re.compile(r"(?m)^\s*(?:(?:private|protected|noncomputable|unsafe)\s+)*axiom\b")),
+    ("custom axiom", re.compile(r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|local|scoped)\s+)*axiom\b")),
 ]
 
 violations = []
@@ -176,14 +188,15 @@ fi
 
 cd "$LEAN_DIR"
 
-if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
+if [ ! -f ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean" ]; then
   echo "  Fetching prebuilt Mathlib olean cache (lake exe cache get)..."
   lake exe cache get
 fi
 
 echo ""
-echo "--- Building foundational GA-1 library (lake build GA1) ---"
-lake build GA1
+echo "--- Building foundational GA-1 library (lake --log-level=error build GA1) ---"
+# Note: --log-level=error avoids exponential replay of Lake v4.37 module-system import warnings across GA1's 35-module DAG.
+lake --log-level=error build GA1
 echo "  PASS: GA1 library (318 audited declarations) compiled cleanly."
 
 FLAGSHIP_MODULES=(
@@ -215,15 +228,19 @@ FAIL_COUNT=0
 FAILED_FILES=()
 TOTAL="${#MODULES[@]}"
 
+TMP_LOG="$(mktemp)"
+trap 'rm -f "$TMP_LOG"' EXIT
+
 for idx in "${!MODULES[@]}"; do
   mod="${MODULES[$idx]}"
   num=$((idx + 1))
   printf "  [%2d/%2d] Checking %s ... " "$num" "$TOTAL" "$mod"
-  if lake env lean "$mod"; then
+  if lake env lean "$mod" >"$TMP_LOG" 2>&1; then
     echo "PASS"
     PASS_COUNT=$((PASS_COUNT + 1))
   else
     echo "FAIL"
+    cat "$TMP_LOG" >&2
     FAIL_COUNT=$((FAIL_COUNT + 1))
     FAILED_FILES+=("$mod")
   fi
