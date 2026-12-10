@@ -7,7 +7,9 @@ scope: "GA-1 Project — Foundational Laws 23–73 (318 audited declarations) & 
 
 # Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules
 
-**Author:** Syed Abdur Rehman Ali  
+**Author:** Syed Abdur Rehman Ali (Independent Researcher, India)  
+**Email:** `ra2157218@gmail.com`  
+**ORCID:** [0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
 **Date:** December 10, 2026  
 
 ---

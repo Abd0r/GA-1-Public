@@ -8,7 +8,9 @@ scope: "Foundational GA-1 Laws 23–73 (318 audited declarations) & Benchmark B 
 
 # Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules
 
-**Author:** Syed Abdur Rehman Ali  
+**Author:** Syed Abdur Rehman Ali (Independent Researcher, India)  
+**Email:** `ra2157218@gmail.com`  
+**ORCID:** [0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
 **Date:** December 10, 2026  
 **Edition:** Version 2 — Accessible, Self-Contained Companion Edition (companion to `GA1_PAPER.md` / `GA1_Mahler_Z_Numbers.pdf`)
 

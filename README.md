@@ -2,7 +2,7 @@
 
 ### Machine-Verified Lean 4 Proof Suite for Mahler's $Z$-Number Problem
 
-**Author:** Syed Abdur Rehman Ali  
+**Author:** Syed Abdur Rehman Ali (Independent Researcher, India) · `ra2157218@gmail.com` · [ORCID: 0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
 **Toolchain:** Lean 4 (`leanprover/lean4:v4.37.0-rc1`) + Mathlib (`13152f691ca86292b172528f895fe70cfd1b84a2`)  
 **Formalization Status:** **318** audited foundational GA-1 declarations (`lean/GA1/`) + **71** standalone zero-`sorry` Lean 4 modules (`lean/CoEvolutionaryLeash/`), using standard axioms `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
 
