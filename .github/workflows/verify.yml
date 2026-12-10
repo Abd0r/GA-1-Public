@@ -1,0 +1,52 @@
+name: Verify GA-1 Lean 4 Proofs
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Verification mode (quick or full)'
+        required: false
+        default: 'quick'
+        type: choice
+        options:
+          - quick
+          - full
+
+jobs:
+  token-audit:
+    name: Zero-Sorry & Axiom Token Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run token audit
+        run: ./verify_all.sh --audit-only
+
+  lean-verify:
+    name: Lean 4 Kernel Verification
+    needs: token-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean version manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Restore Lake packages cache
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+
+      - name: Fetch Mathlib olean cache and verify proofs
+        run: |
+          MODE="${{ github.event.inputs.mode || 'quick' }}"
+          ./verify_all.sh --"$MODE"
