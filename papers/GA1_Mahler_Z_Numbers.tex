@@ -73,7 +73,7 @@ We present the unified, machine-verified framework of \textbf{Grounding Algebra 
 \noindent\textbf{(4) Exact Sharp Obstruction Map of the Remaining 50/50 Wall ($\beta \le 1/2$):} We prove information-theoretic tightness of $\beta = 1/2$ via a 5-line Petridis--Pl\"unnecke--Ruzsa lower bound ($|\mathcal{S}| \ge |h E_a|/P^h$, Round~40), formalize Theorem~1B's state-entropy obstruction, exact $D_{\mathrm{lin}}(r)$ and $D_{\mathrm{chord}}(r)$, full-$M_n$ reciprocity, and Law~72~\S4's band no-splitting identity (Module~\#70), establish the Exact Sharp Duality Identity $L_n(w)/3^T = x_0(w)/2^T + C(w)/(2^T 3^T)$ with exact minimal survivors $y_{\min}(K, N)$ through $N = 200$ and the Generalized Degree-$d$ Contrapositive Collapse ($\Delta = (b - 6 a y_0)^2 = \square$, Round~42, Module~\#71), and catalogue a complete $26$-paradigm closed-barrier taxonomy.
 
 \vspace{2pt}
-\noindent\textbf{Status:} \emph{We do not claim a proof of Mahler's full 1968 $Z$-number conjecture.} The remaining shift-invariant positive-entropy 50/50 wall ($\beta \le 1/2$) remains \textbf{open} and is unconditionally shown to be equivalent to Mahler's 1968 $Z$-number conjecture for all $K \ge 3$ (Module~\#63).
+\noindent\textbf{Status:} \emph{We do not claim a proof of Mahler's full 1968 $Z$-number conjecture.} The remaining shift-invariant positive-entropy 50/50 wall ($\beta \le 1/2$) remains \textbf{open} and maps into Mahler's 1968 $Z$-number conjecture via Module~\#63's unconditional one-way reduction (any positive $\{K, K+1\}$ gap-word orbit for $K \ge 3$ yields a Mahler $Z$-number; full Mahler is equivalent to the unrestricted $Z$-admissible wall $r_t(\varepsilon) < 1/2$).
 \end{abstract}
 
 \maketitle
@@ -122,7 +122,7 @@ Sparse Annihilator Ladder ($r > 1.3727 \to 1.2905 \to 1$) & \textbf{PROVEN} & $2
 Stretched-exp $e_k = \lfloor 2^{k^\beta}\rfloor$ ($\beta \in (1/2, 1)$) \& $2^{A\sqrt{k}}$ & \textbf{PROVEN} & Co-Evolving $\ell_1$-Ball Annihilator ($\|c\|_\infty \le L_k^7$, collision-free)---\textbf{beats Schlickewei 1977!} & Module~\#68 + Rounds~39--40 \\
 Tightness of $\beta=1/2$, State-Entropy, Sharp Duality, Degree-$d$ Collapse & \textbf{PROVEN} & Petridis--Pl\"unnecke--Ruzsa; Thm~1B; $D_{\mathrm{lin}}, D_{\mathrm{chord}}$; Law~72 \S4; $\Delta = \square$; $26$ barriers & Modules~\#64, \#70, \#71 + Rds~20--42 \\
 \midrule
-\textbf{Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant $h>0$)} & \textbf{OPEN} & \textbf{Equivalent to Mahler's 1968 $Z$-number conjecture for $K \ge 3$} (plus \texttt{Cubic gap}, \texttt{Raw V\_sqrt}) & Open Frontier \\
+\textbf{Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant $h>0$)} & \textbf{OPEN} & \textbf{One-way reduction to Mahler $Z$-numbers for $K \ge 3$ (Mod.~\#63; full Mahler $\iff$ $Z$-admissible wall)} (plus \texttt{Cubic gap}, \texttt{Raw V\_sqrt}) & Open Frontier \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -395,7 +395,7 @@ When $e_{k+1}/e_k = 1 + \delta_k \to 1$, Schlickewei's 1977 $p$-adic Subspace Th
   \node[proven] (s1) {\textbf{Layer 1 (Unconditional, Modules \#44--\#48, \#50, \#58, \#65, \#71):} $L_{\mathrm{lin}} \ge 0.369070 N$, $p_b(B) \ge 1.7095(1-\frac{1}{K+1})B$, $q$-Band/Sturmian, Universal $2^{\Omega(K^2)}$ \& Full-Measure Cubic $2^{\Omega(K^3)}$ ($y_0 \ge 2^{1400}$)};
   \node[proven, below=of s1] (s2) {\textbf{Layer 2 (Zero Subspace / Zero AF, Modules \#59--\#62):} All Eventually-Quadratic $\{g_1,g_2\}$, $\operatorname{dio} > \log_2 3$ (Tribonacci, Thue--Morse), \& Rudin--Shapiro ($\operatorname{Sym}^2$ Mahler + \texttt{ZMod 7} $72\times 72$ Cramer)};
   \node[proven, below=of s2] (s3) {\textbf{Layer 3 (Uncountable Positive Entropy \& Beyond Schlickewei, Modules \#63, \#67--\#69):} $\Omega_{\mathrm{sparse}}$, $\Omega_{\mathrm{staircase}, 2}$, $\Omega_{\mathrm{staircase}, 34}$, Uniform Lattice ($\forall r > 1$), \& Co-Evolving $\ell_1$-Ball Stretched-Exp ($\beta \in (1/2, 1)$ \& $2^{A\sqrt{k}}$)};
-  \node[open, below=of s3] (s4) {\textbf{Remaining 50/50 Wall ($\beta \le 1/2$, Equivalent to Mahler's 1968 $Z$-Number Conjecture for $K \ge 3$):}\\Tight via Petridis--Pl\"unnecke--Ruzsa ($|\mathcal{S}| \ge |hE_a|/P^h$); $26$ Closed Barriers (Thm~1B, Sharp Duality, Degree-$d$ $\Delta = \square$, Parseval, FLP $1/3+\varepsilon$, 3-Adic Baker, Carry-Cascade)};
+  \node[open, below=of s3] (s4) {\textbf{Remaining 50/50 Wall ($\beta \le 1/2$, One-Way Reduction to Mahler $Z$-Numbers for $K \ge 3$; Full Mahler $\iff$ $Z$-Admissible Wall):}\\Tight via Petridis--Pl\"unnecke--Ruzsa ($|\mathcal{S}| \ge |hE_a|/P^h$); $26$ Closed Barriers (Thm~1B, Sharp Duality, Degree-$d$ $\Delta = \square$, Parseval, FLP $1/3+\varepsilon$, 3-Adic Baker, Carry-Cascade)};
   \draw[arr] (s1) -- (s2);
   \draw[arr] (s2) -- (s3);
   \draw[arr] (s3) -- (s4);

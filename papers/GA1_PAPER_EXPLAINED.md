@@ -26,7 +26,7 @@ Among our flagship results, we present complete self-contained proofs of:
 3. **Uncountable Positive-Entropy & Stretched-Exponential Exclusions Strictly Beating Schlickewei (1977):** From the 5-line 2-term height-1 sparse binomial theorem ($r > 1.3727$, Module #67) and 34-term height-3 `family_129_m34` ($r > 1.2905$, Module #69) to the **Co-Evolving $\ell_1$-Ball Symbolic Lattice Annihilator** (Module #68), which unconditionally eliminates stretched-exponential staircases $e_k = \lfloor 2^{k^\beta} \rfloor$ for **all $\beta \in (1/2, 1)$** and $2^{A\sqrt{k}}$ ($A > 9.31$, improved to $\sim 5.0$)—strictly surpassing Schlickewei's 1977 $p$-adic Subspace Theorem where $e_{k+1}/e_k \to 1$.
 4. **The Exact Sharp Obstruction Map of the 50/50 Wall ($\beta \le 1/2$):** Full proofs of the 5-line Petridis–Plünnecke–Ruzsa tightness bound for $\beta = 1/2$ (Round 40), the Exact Sharp Duality Identity $L_n(w)/3^T = x_0(w)/2^T + C(w)/(2^T 3^T)$ (Round 42B / Module #71), the Generalized Degree-$d$ Contrapositive Collapse and perfect-square discriminant certificate $\Delta = (b - 6 a y_0)^2 = \square$ (Round 42A / Module #71), and a complete 26-paradigm closed-barrier taxonomy.
 
-**Strict Honesty Statement:** **We do not claim a proof of Mahler's full 1968 $Z$-number conjecture.** The remaining shift-invariant positive-entropy 50/50 wall below $\beta = 1/2$ remains **OPEN** and is unconditionally proven to be equivalent to Mahler's 1968 $Z$-number conjecture for every $K \ge 3$ (Module #63).
+**Strict Honesty Statement:** **We do not claim a proof of Mahler's full 1968 $Z$-number conjecture.** The remaining shift-invariant positive-entropy 50/50 wall below $\beta = 1/2$ remains **OPEN** and maps into Mahler's 1968 $Z$-number conjecture via Module #63's unconditional one-way reduction (any positive $\{K, K+1\}$ gap-word orbit for every $K \ge 3$ yields a Mahler $Z$-number; full Mahler is equivalent to the unrestricted $Z$-admissible wall $r_t(\varepsilon) < 1/2$).
 
 ---
 
@@ -119,7 +119,7 @@ What is a **Co-Evolutionary Leash**? Think of the orbit $(y_t)$ and its parity w
                                              |
                                              v
   [ LAYER 4: THE REMAINING 50/50 WALL (beta <= 1/2, Shift-Invariant Positive Entropy) — OPEN ]
-  • Strictly equivalent to Mahler's 1968 Z-number conjecture for K >= 3 (Mod #63)
+  • One-way reduction to Mahler Z-numbers for K >= 3 (Mod #63; full Mahler <=> Z-admissible wall)
   • Complete 26-Paradigm Closed-Barrier Taxonomy (Thm 1B, Sharp Duality, Degree-d Delta = sq,
     Parseval factor-of-2, FLP 1/3+eps, 3-Adic Baker, Carry-Cascade, Mod #64, #70, #71)
 ```
@@ -473,4 +473,4 @@ Combined with super-exponential covolume blow-up $\operatorname{covol}(\Lambda)^
 | **Modules #59–#62, #66** (Eventually-quadratic, $\operatorname{dio} > \log_2 3$, Thue–Morse, Rudin–Shapiro, Golden-Mean) | `100% PROVEN` | Zero Subspace Theorem, zero Adamczewski–Faverjon, `ZMod 7` $72 \times 72$ Cramer `rfl`. |
 | **Modules #63, #67–#69** ($\Omega_{\mathrm{sparse}}$, $\Omega_{\mathrm{staircase}, 2/34}$, density zero, Mahler bridge, Co-Evolving $\ell_1$-Ball $\beta > 1/2$ & $2^{A\sqrt{k}}$) | `100% PROVEN` | Strictly beats Schlickewei (1977) where $e_{k+1}/e_k \to 1$; 3 disjoint positive-entropy classes. |
 | **Modules #64, #70, #71 + Rounds 20–42** (Tightness of $\beta = 1/2$, Thm 1B, Sharp Duality, Degree-$d$ $\Delta = \square$, 26 Closed Barriers) | `100% PROVEN` | Complete sharp obstruction map of all 26 tested paradigms. |
-| **Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant positive entropy; `Cubic gap`, `Raw V_sqrt`, Baum–Sweet, Paperfolding)** | **`OPEN`** | **Unconditionally equivalent to Mahler's 1968 $Z$-number conjecture for all $K \ge 3$ (Module #63).** |
+| **Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant positive entropy; `Cubic gap`, `Raw V_sqrt`, Baum–Sweet, Paperfolding)** | **`OPEN`** | **One-way reduction to Mahler $Z$-numbers for all $K \ge 3$ (Module #63; full Mahler $\iff$ unrestricted $Z$-admissible wall $r_t(\varepsilon) < 1/2$).** |
