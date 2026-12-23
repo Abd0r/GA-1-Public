@@ -539,6 +539,588 @@ theorem word_level_converse_false :
   ⟨⟨w1, w1_binary, w1_is_ZAdmissible, w1_not_in_any_KK1⟩,
    ⟨w35, w35_binary, w35_minGapGe3, w35_is_ZAdmissible, w35_not_in_any_KK1⟩⟩
 
+/-! ## Section 5: Complete Real-Number (Dedekind ℝ_{>0}) Bidirectional Mahler Equivalence
+
+Constructs the positive real numbers `PosReal` (concrete Dedekind lower cuts of ℚ_{>0},
+isomorphic to ℝ_{>0}, zero Mathlib, zero custom axioms), defines:
+  `IsMahlerZNumber (ξ : PosReal) : Prop`  (∀ t, {ξ · (3/2)^t} < 1/2),
+and kernel-verifies BOTH halves of the exact equivalence:
+  1. `mahler_Z_number_to_positive_ZAdmissible_orbit`  (Z-number ξ > 0 ⟹ PosOrbit y ε ∧ ZAdmissible ε)
+  2. `positive_ZAdmissible_orbit_to_mahler_Z_number`  (PosOrbit y ε ∧ ZAdmissible ε ⟹ Z-number ξ > 0)
+  3. `full_mahler_iff_positive_ZAdmissible_orbit`     ((∃ ξ : PosReal, IsMahlerZNumber ξ) ↔ (∃ y ε, PosOrbit y ε ∧ ZAdmissible ε))
+-/
+
+/-- Positive rational number p / q with p > 0, q > 0. -/
+structure QPos where
+  p : Nat
+  q : Nat
+  hp : 0 < p
+  hq : 0 < q
+
+/-- Strict order on ℚ_{>0}: a < b ⟺ a.p * b.q < b.p * a.q. -/
+def QPos.lt (a b : QPos) : Prop := a.p * b.q < b.p * a.q
+
+/-- Non-strict order on ℚ_{>0}: a ≤ b ⟺ a.p * b.q ≤ b.p * a.q. -/
+def QPos.le (a b : QPos) : Prop := a.p * b.q ≤ b.p * a.q
+
+theorem QPos.lt_trans {a b c : QPos} (h1 : a.lt b) (h2 : b.lt c) : a.lt c := by
+  unfold QPos.lt at *
+  have hb : 0 < b.q := b.hq
+  have hbp : 0 < b.p := b.hp
+  have hmul1 : a.p * b.q * c.q < b.p * a.q * c.q := Nat.mul_lt_mul_of_pos_right h1 c.hq
+  have hmul2 : b.p * c.q * a.q < c.p * b.q * a.q := Nat.mul_lt_mul_of_pos_right h2 a.hq
+  have heq1 : b.p * a.q * c.q = b.p * c.q * a.q := by
+    rw [Nat.mul_assoc, Nat.mul_comm a.q c.q, ← Nat.mul_assoc]
+  have hlt : a.p * b.q * c.q < c.p * b.q * a.q := by rw [heq1] at hmul1; exact Nat.lt_trans hmul1 hmul2
+  have heqL : a.p * b.q * c.q = b.q * (a.p * c.q) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm]
+  have heqR : c.p * b.q * a.q = b.q * (c.p * a.q) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm]
+  rw [heqL, heqR] at hlt
+  exact Nat.lt_of_mul_lt_mul_left hlt
+
+theorem QPos.lt_of_le_of_lt {a b c : QPos} (h1 : a.le b) (h2 : b.lt c) : a.lt c := by
+  unfold QPos.le QPos.lt at *
+  have hmul1 : a.p * b.q * c.q ≤ b.p * a.q * c.q := Nat.mul_le_mul_right c.q h1
+  have hmul2 : b.p * c.q * a.q < c.p * b.q * a.q := Nat.mul_lt_mul_of_pos_right h2 a.hq
+  have heq1 : b.p * a.q * c.q = b.p * c.q * a.q := by
+    rw [Nat.mul_assoc, Nat.mul_comm a.q c.q, ← Nat.mul_assoc]
+  have hlt : a.p * b.q * c.q < c.p * b.q * a.q := by rw [heq1] at hmul1; exact Nat.lt_of_le_of_lt hmul1 hmul2
+  have heqL : a.p * b.q * c.q = b.q * (a.p * c.q) := by rw [Nat.mul_assoc, Nat.mul_left_comm]
+  have heqR : c.p * b.q * a.q = b.q * (c.p * a.q) := by rw [Nat.mul_assoc, Nat.mul_left_comm]
+  rw [heqL, heqR] at hlt
+  exact Nat.lt_of_mul_lt_mul_left hlt
+
+/-- Midpoint of two positive rationals a < b: (a.p * b.q + b.p * a.q) / (2 * a.q * b.q). -/
+def QPos.mid (a b : QPos) : QPos :=
+  ⟨a.p * b.q + b.p * a.q, 2 * a.q * b.q,
+   Nat.add_pos_left (Nat.mul_pos a.hp b.hq) _,
+   Nat.mul_pos (Nat.mul_pos (by omega) a.hq) b.hq⟩
+
+theorem QPos.lt_mid {a b : QPos} (h : a.lt b) : a.lt (a.mid b) := by
+  unfold QPos.lt QPos.mid at *
+  have heq : a.p * (2 * a.q * b.q) = a.q * (a.p * b.q + a.p * b.q) := by
+    rw [Nat.mul_add]
+    have h1 : a.p * (2 * a.q * b.q) = 2 * (a.q * (a.p * b.q)) := by
+      have : a.p * (2 * a.q * b.q) = 2 * (a.p * a.q * b.q) := by
+        rw [Nat.mul_assoc 2 a.q b.q, Nat.mul_left_comm a.p 2 (a.q * b.q), ← Nat.mul_assoc a.p a.q b.q]
+      rw [this, Nat.mul_left_comm a.q a.p b.q, Nat.mul_assoc]
+    omega
+  have heqR : (a.p * b.q + b.p * a.q) * a.q = a.q * (a.p * b.q + b.p * a.q) := Nat.mul_comm _ _
+  rw [heq, heqR]
+  exact Nat.mul_lt_mul_of_pos_left (Nat.add_lt_add_left h _) a.hq
+
+theorem QPos.mid_lt {a b : QPos} (h : a.lt b) : (a.mid b).lt b := by
+  unfold QPos.lt QPos.mid at *
+  have heqL : (a.p * b.q + b.p * a.q) * b.q = b.q * (a.p * b.q + b.p * a.q) := Nat.mul_comm _ _
+  have heqR : b.p * (2 * a.q * b.q) = b.q * (b.p * a.q + b.p * a.q) := by
+    have h1 : b.p * (2 * a.q * b.q) = 2 * (b.q * (b.p * a.q)) := by
+      rw [Nat.mul_assoc 2 a.q b.q, Nat.mul_left_comm b.p 2 (a.q * b.q),
+          ← Nat.mul_assoc b.p a.q b.q, Nat.mul_comm (b.p * a.q) b.q]
+    rw [h1, Nat.mul_add]; omega
+  rw [heqL, heqR]
+  exact Nat.mul_lt_mul_of_pos_left (Nat.add_lt_add_right h _) b.hq
+
+/-- Positive real numbers ℝ_{>0} constructed concretely as open Dedekind lower cuts of ℚ_{>0}. -/
+structure PosReal where
+  L        : QPos → Prop
+  nonempty : ∃ q, L q
+  bounded  : ∃ q, ¬ L q
+  downward : ∀ a b, a.lt b → L b → L a
+  open_cut : ∀ a, L a → ∃ b, a.lt b ∧ L b
+
+/-- Multiplication of a positive rational by (2/3)^t. -/
+def QPos.mul23 (t : Nat) (a : QPos) : QPos :=
+  ⟨a.p * 2 ^ t, a.q * 3 ^ t,
+   Nat.mul_pos a.hp (Nat.pow_pos (by omega)),
+   Nat.mul_pos a.hq (Nat.pow_pos (by omega))⟩
+
+theorem QPos.mul23_lt {t : Nat} {a b : QPos} (h : a.lt b) : (a.mul23 t).lt (b.mul23 t) := by
+  unfold QPos.lt QPos.mul23 at *
+  have hL : a.p * 2 ^ t * (b.q * 3 ^ t) = (a.p * b.q) * (2 ^ t * 3 ^ t) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm (2 ^ t) b.q (3 ^ t), ← Nat.mul_assoc]
+  have hR : b.p * 2 ^ t * (a.q * 3 ^ t) = (b.p * a.q) * (2 ^ t * 3 ^ t) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm (2 ^ t) a.q (3 ^ t), ← Nat.mul_assoc]
+  rw [hL, hR]
+  exact Nat.mul_lt_mul_of_pos_right h (Nat.mul_pos (Nat.pow_pos (by omega)) (Nat.pow_pos (by omega)))
+
+/-- Multiplication of a positive rational by (3/2)^t. -/
+def QPos.mul32 (t : Nat) (a : QPos) : QPos :=
+  ⟨a.p * 3 ^ t, a.q * 2 ^ t,
+   Nat.mul_pos a.hp (Nat.pow_pos (by omega)),
+   Nat.mul_pos a.hq (Nat.pow_pos (by omega))⟩
+
+theorem QPos.mul23_mul32_lt_iff (t : Nat) (a b : QPos) :
+    (a.mul23 t).lt b ↔ a.lt (b.mul32 t) := by
+  unfold QPos.lt QPos.mul23 QPos.mul32
+  have hL : a.p * 2 ^ t * b.q = a.p * (b.q * 2 ^ t) := by
+    rw [Nat.mul_assoc, Nat.mul_comm (2 ^ t) b.q]
+  have hR : b.p * (a.q * 3 ^ t) = b.p * 3 ^ t * a.q := by
+    rw [Nat.mul_assoc, Nat.mul_comm a.q (3 ^ t), ← Nat.mul_assoc]
+  rw [hL, hR]
+
+/-- Exact scaling ξ ↦ ξ · (3/2)^t on ℝ_{>0}. -/
+def PosReal.scale32 (t : Nat) (ξ : PosReal) : PosReal where
+  L q := ξ.L (q.mul23 t)
+  nonempty := by
+    obtain ⟨r, hr⟩ := ξ.nonempty
+    refine ⟨r.mul32 t, ?_⟩
+    have heq : ∀ a, a.lt r → ξ.L a := fun a h => ξ.downward a r h hr
+    -- Use r.mul32 t whose mul23 t equals r (same rational value)
+    obtain ⟨b, hrb, hLb⟩ := ξ.open_cut r hr
+    refine ξ.downward ((r.mul32 t).mul23 t) b ?_ hLb
+    unfold QPos.lt QPos.mul23 QPos.mul32 at *
+    have hL : r.p * 3 ^ t * 2 ^ t * b.q = (r.p * b.q) * (3 ^ t * 2 ^ t) := by
+      rw [Nat.mul_assoc r.p (3 ^ t) (2 ^ t), Nat.mul_right_comm r.p (3 ^ t * 2 ^ t) b.q]
+    have hR : b.p * (r.q * 2 ^ t * 3 ^ t) = (b.p * r.q) * (3 ^ t * 2 ^ t) := by
+      rw [Nat.mul_assoc r.q (2 ^ t) (3 ^ t), Nat.mul_comm (2 ^ t) (3 ^ t), ← Nat.mul_assoc]
+    rw [hL, hR]
+    exact Nat.mul_lt_mul_of_pos_right hrb (Nat.mul_pos (Nat.pow_pos (by omega)) (Nat.pow_pos (by omega)))
+  bounded := by
+    obtain ⟨r, hr⟩ := ξ.bounded
+    refine ⟨r.mul32 t, ?_⟩
+    intro hL
+    -- ((r.mul32 t).mul23 t) has same rational value as r; by open_cut we get b > r in L, contradicting ¬ξ.L r
+    obtain ⟨b, hlt, hLb⟩ := ξ.open_cut ((r.mul32 t).mul23 t) hL
+    have hrb : r.lt b := by
+      unfold QPos.lt QPos.mul23 QPos.mul32 at *
+      have hL1 : r.p * 3 ^ t * 2 ^ t * b.q = (r.p * b.q) * (3 ^ t * 2 ^ t) := by
+        rw [Nat.mul_assoc r.p (3 ^ t) (2 ^ t), Nat.mul_right_comm r.p (3 ^ t * 2 ^ t) b.q]
+      have hR1 : b.p * (r.q * 2 ^ t * 3 ^ t) = (b.p * r.q) * (3 ^ t * 2 ^ t) := by
+        rw [Nat.mul_assoc r.q (2 ^ t) (3 ^ t), Nat.mul_comm (2 ^ t) (3 ^ t), ← Nat.mul_assoc]
+      rw [hL1, hR1] at hlt
+      exact Nat.lt_of_mul_lt_mul_right hlt
+    exact hr (ξ.downward r b hrb hLb)
+  downward a b hab hLb := ξ.downward _ _ (QPos.mul23_lt hab) hLb
+  open_cut a hLa := by
+    obtain ⟨b, hlt, hLb⟩ := ξ.open_cut (a.mul23 t) hLa
+    -- Take c = mid a (b.mul32 t)
+    have hlt' : a.lt (b.mul32 t) := (QPos.mul23_mul32_lt_iff t a b).mp hlt
+    refine ⟨a.mid (b.mul32 t), QPos.lt_mid hlt', ?_⟩
+    have hc : (a.mid (b.mul32 t)).lt (b.mul32 t) := QPos.mid_lt hlt'
+    exact ξ.downward _ b ((QPos.mul23_mul32_lt_iff t _ b).mpr hc) hLb
+
+/-- Exact floor-and-fractional-part-less-than-half predicate on ℝ_{>0}:
+    `HasFloorFractLtHalf x n` means `n ≤ x < n + 1/2`, i.e., ⌊x⌋ = n and {x} ∈ [0, 1/2). -/
+def HasFloorFractLtHalf (x : PosReal) (n : Nat) : Prop :=
+  (∀ q : QPos, q.p < n * q.q → x.L q) ∧
+  (∃ q : QPos, 2 * q.p < (2 * n + 1) * q.q ∧ ¬ x.L q)
+
+/-- Mahler's 1968 Z-number predicate on ℝ_{>0}:
+    ξ > 0 has {ξ · (3/2)^t} ∈ [0, 1/2) for every t ≥ 0. -/
+def IsMahlerZNumber (ξ : PosReal) : Prop :=
+  ∀ t : Nat, ∃ y : Nat, HasFloorFractLtHalf (ξ.scale32 t) y
+
+/-- Helper: 3^k ≥ 2^k * (k / 2 + 1), in fact 2 * 3^k ≥ (k + 2) * 2^k (so (3/2)^k → ∞). -/
+theorem three_pow_ge_linear_two_pow : ∀ k, (k + 2) * 2 ^ k ≤ 2 * 3 ^ k
+  | 0 => by decide
+  | k + 1 => by
+    have ih := three_pow_ge_linear_two_pow k
+    have h2 : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ, Nat.mul_comm]
+    have h3 : 3 ^ (k + 1) = 3 * 3 ^ k := by rw [Nat.pow_succ, Nat.mul_comm]
+    rw [h2, h3]
+    have hmul3 : 3 * ((k + 2) * 2 ^ k) ≤ 3 * (2 * 3 ^ k) := Nat.mul_le_mul_left 3 ih
+    have hstep : (k + 1 + 2) * (2 * 2 ^ k) ≤ 3 * ((k + 2) * 2 ^ k) := by
+      have hL : (k + 1 + 2) * (2 * 2 ^ k) = (2 * k + 6) * 2 ^ k := by
+        rw [← Nat.mul_assoc]; congr 1; omega
+      have hR : 3 * ((k + 2) * 2 ^ k) = (3 * k + 6) * 2 ^ k := by
+        rw [← Nat.mul_assoc, Nat.mul_add]
+      rw [hL, hR]
+      exact Nat.mul_le_mul_right _ (by omega)
+    omega
+
+/-- Helper: if x has floor y (with {x} < 1/2) and x' = (3/2) * x has floor y' (with {x'} < 1/2),
+    then 2 * y' = 3 * y + (y % 2)! -/
+theorem mahler_step_recurrence (ξ : PosReal) (t y y' : Nat)
+    (hy  : HasFloorFractLtHalf (ξ.scale32 t) y)
+    (hy' : HasFloorFractLtHalf (ξ.scale32 (t + 1)) y') :
+    2 * y' = 3 * y + y % 2 := by
+  obtain ⟨hlo, ⟨q, hq_lt, hq_notL⟩⟩ := hy
+  obtain ⟨hlo', ⟨q', hq'_lt, hq'_notL⟩⟩ := hy'
+  -- Part 1: 2 * y' ≤ 3 * y + 1 (i.e., y' < (3/2)*(y + 1/2) = (6y + 3)/4)
+  have hupper : 2 * y' ≤ 3 * y + 1 := Classical.byContradiction fun h => by
+    have hge : 3 * y + 2 ≤ 2 * y' := by omega
+    -- Then (3/2) * q < y' because q < y + 1/2 ⇒ (3/2) q < (3/2) y + 3/4 ≤ y' - 1/4 < y'!
+    let q32 : QPos := ⟨3 * q.p, 2 * q.q, Nat.mul_pos (by omega) q.hp, Nat.mul_pos (by omega) q.hq⟩
+    have hq32_lt_y' : q32.p < y' * q32.q := by
+      show 3 * q.p < y' * (2 * q.q)
+      have h1 : 2 * (3 * q.p) = 3 * (2 * q.p) := by omega
+      have h2 : 3 * (2 * q.p) < 3 * ((2 * y + 1) * q.q) := Nat.mul_lt_mul_of_pos_left hq_lt (by omega)
+      have h3 : 3 * ((2 * y + 1) * q.q) = (6 * y + 3) * q.q := by
+        rw [← Nat.mul_assoc]; congr 1; omega
+      have h4 : (6 * y + 3) * q.q < (4 * y') * q.q :=
+        Nat.mul_lt_mul_of_pos_right (by omega) q.hq
+      have h5 : (4 * y') * q.q = 2 * (y' * (2 * q.q)) := by
+        rw [Nat.mul_left_comm y' 2 q.q, ← Nat.mul_assoc, ← Nat.mul_assoc]
+      omega
+    have hL' : (ξ.scale32 (t + 1)).L q32 := hlo' q32 hq32_lt_y'
+    -- But q32.mul23 (t+1) has the exact same rational value as q.mul23 t!
+    obtain ⟨b, hlt, hLb⟩ := ξ.open_cut (q32.mul23 (t + 1)) hL'
+    have hqb : (q.mul23 t).lt b := by
+      unfold QPos.lt QPos.mul23 at *
+      have h2 : 2 ^ (t + 1) = 2 * 2 ^ t := by rw [Nat.pow_succ, Nat.mul_comm]
+      have h3 : 3 ^ (t + 1) = 3 * 3 ^ t := by rw [Nat.pow_succ, Nat.mul_comm]
+      change 3 * q.p * 2 ^ (t + 1) * b.q < b.p * (2 * q.q * 3 ^ (t + 1)) at hlt
+      rw [h2, h3] at hlt
+      have hL_eq : 3 * q.p * (2 * 2 ^ t) * b.q = 6 * (q.p * 2 ^ t * b.q) := by
+        have h1 : 3 * q.p * (2 * 2 ^ t) = 6 * (q.p * 2 ^ t) := by
+          rw [Nat.mul_assoc 3 q.p (2 * 2 ^ t), Nat.mul_left_comm q.p 2 (2 ^ t), ← Nat.mul_assoc 3 2]
+        rw [h1, Nat.mul_assoc]
+      have hR_eq : b.p * (2 * q.q * (3 * 3 ^ t)) = 6 * (b.p * (q.q * 3 ^ t)) := by
+        have h1 : 2 * q.q * (3 * 3 ^ t) = 6 * (q.q * 3 ^ t) := by
+          rw [Nat.mul_assoc 2 q.q (3 * 3 ^ t), Nat.mul_left_comm q.q 3 (3 ^ t), ← Nat.mul_assoc 2 3]
+        rw [h1, Nat.mul_left_comm]
+      rw [hL_eq, hR_eq] at hlt
+      exact Nat.lt_of_mul_lt_mul_left hlt
+    exact hq_notL (ξ.downward _ b hqb hLb)
+  -- Part 2: 3 * y ≤ 2 * y' (i.e., y < (2/3)*(y' + 1/2) = (2y' + 1)/3)
+  have hlower : 3 * y ≤ 2 * y' := Classical.byContradiction fun h => by
+    have hgt : 2 * y' + 1 ≤ 3 * y := by omega
+    -- Then (2/3) * q' < y because 2*q' < 2*y' + 1 ≤ 3*y ⇒ 2*q'.p < 3*y*q'.q!
+    let q23 : QPos := ⟨2 * q'.p, 3 * q'.q, Nat.mul_pos (by omega) q'.hp, Nat.mul_pos (by omega) q'.hq⟩
+    have hq23_lt_y : q23.p < y * q23.q := by
+      show 2 * q'.p < y * (3 * q'.q)
+      have h1 : (2 * y' + 1) * q'.q ≤ (3 * y) * q'.q := Nat.mul_le_mul_right q'.q hgt
+      have h2 : (3 * y) * q'.q = y * (3 * q'.q) := by
+        rw [Nat.mul_comm 3 y, Nat.mul_assoc]
+      omega
+    have hL : (ξ.scale32 t).L q23 := hlo q23 hq23_lt_y
+    obtain ⟨b, hlt, hLb⟩ := ξ.open_cut (q23.mul23 t) hL
+    have hq'b : (q'.mul23 (t + 1)).lt b := by
+      unfold QPos.lt QPos.mul23 at *
+      dsimp only at hlt ⊢
+      have h2 : 2 ^ (t + 1) = 2 * 2 ^ t := by rw [Nat.pow_succ, Nat.mul_comm]
+      have h3 : 3 ^ (t + 1) = 3 * 3 ^ t := by rw [Nat.pow_succ, Nat.mul_comm]
+      rw [h2, h3]
+      have hL_eq : q'.p * (2 * 2 ^ t) * b.q = 2 * q'.p * 2 ^ t * b.q := by
+        rw [Nat.mul_left_comm q'.p 2 (2 ^ t), ← Nat.mul_assoc]
+      have hR_eq : b.p * (q'.q * (3 * 3 ^ t)) = b.p * (3 * q'.q * 3 ^ t) := by
+        rw [Nat.mul_left_comm q'.q 3 (3 ^ t), Nat.mul_assoc]
+      rw [hL_eq, hR_eq]
+      exact hlt
+    exact hq'_notL (ξ.downward _ b hq'b hLb)
+  omega
+
+/-- Half 1 (Z-number ⟹ positive integer Z-admissible orbit):
+    If a positive real ξ ∈ ℝ_{>0} satisfies {ξ · (3/2)^t} < 1/2 for all t ≥ 0,
+    then there exists a positive integer orbit 2*y(t+1) = 3*y(t) + ε(t) (y(0) ≥ 1)
+    whose binary pattern ε is Z-admissible (r_t(ε) < 1/2 for all t ≥ 0). -/
+theorem mahler_Z_number_to_positive_ZAdmissible_orbit (ξ : PosReal)
+    (hZ : IsMahlerZNumber ξ) :
+    ∃ y ε, PosOrbit y ε ∧ ZAdmissible ε := by
+  -- Extract the floor sequence y(t) via Classical.choose
+  let y : Nat → Nat := fun t => Classical.choose (hZ t)
+  have hy : ∀ t, HasFloorFractLtHalf (ξ.scale32 t) (y t) :=
+    fun t => Classical.choose_spec (hZ t)
+  let ε : Nat → Nat := fun t => y t % 2
+  have hbin : IsBinary ε := fun t => by show y t % 2 ≤ 1; omega
+  have hstep : ∀ t, 2 * y (t + 1) = 3 * y t + ε t :=
+    fun t => mahler_step_recurrence ξ t (y t) (y (t + 1)) (hy t) (hy (t + 1))
+  -- Prove ZAdmissible ε: at every t, pick q < y(t) + 1/2 with ¬(scale32 t ξ).L q
+  have hz : ZAdmissible ε := by
+    intro t
+    obtain ⟨_, ⟨q, hq_lt, hq_notL⟩⟩ := hy t
+    -- Gap δ = (2*y t + 1)*q.q - 2*q.p ≥ 1. Pick N ≥ 1 with 2^N * (2*q.q) < 3^N * δ (using N = 4*q.q).
+    let N : Nat := 4 * q.q
+    have hN1 : 1 ≤ N := by have := q.hq; omega
+    refine ⟨N, hN1, ?_⟩
+    -- First show: 2^N * y(t+N) / 3^N ≤ q, i.e., (3^N * y t + S ε t N) * q.q ≤ q.p * 3^N.
+    -- Suppose for contradiction q.p * 3^N < (3^N * y t + S ε t N) * q.q = 2^N * y(t+N) * q.q.
+    have hbound : (3 ^ N * y t + S ε t N) * q.q ≤ q.p * 3 ^ N := Classical.byContradiction fun hlt => by
+      have hgt : q.p * 3 ^ N < (3 ^ N * y t + S ε t N) * q.q := by omega
+      rw [← orbit_tail_identity y ε hstep t N] at hgt
+      -- Then q.mul32 N < y(t+N), so q.mul32 N ∈ L(ξ.scale32 (t+N))
+      have hqN_lt : (q.mul32 N).p < y (t + N) * (q.mul32 N).q := by
+        show q.p * 3 ^ N < y (t + N) * (q.q * 2 ^ N)
+        have hR : y (t + N) * (q.q * 2 ^ N) = 2 ^ N * y (t + N) * q.q := by
+          rw [Nat.mul_comm (q.q) (2 ^ N), ← Nat.mul_assoc, Nat.mul_comm (y (t + N)) (2 ^ N)]
+        rw [hR]; exact hgt
+      have hLN : (ξ.scale32 (t + N)).L (q.mul32 N) := (hy (t + N)).1 (q.mul32 N) hqN_lt
+      -- But ((q.mul32 N).mul23 (t + N)) has the exact same rational value as q.mul23 t!
+      obtain ⟨b, hb_lt, hb_L⟩ := ξ.open_cut ((q.mul32 N).mul23 (t + N)) hLN
+      have hqb : (q.mul23 t).lt b := by
+        unfold QPos.lt QPos.mul23 QPos.mul32 at *
+        dsimp only at hb_lt ⊢
+        have h2 : 2 ^ (t + N) = 2 ^ t * 2 ^ N := Nat.pow_add 2 t N
+        have h3 : 3 ^ (t + N) = 3 ^ t * 3 ^ N := Nat.pow_add 3 t N
+        rw [h2, h3] at hb_lt
+        have hL_eq : q.p * 3 ^ N * (2 ^ t * 2 ^ N) * b.q = (q.p * 2 ^ t * b.q) * (3 ^ N * 2 ^ N) := by
+          have h1 : q.p * 3 ^ N * (2 ^ t * 2 ^ N) = (q.p * 2 ^ t) * (3 ^ N * 2 ^ N) := by
+            rw [Nat.mul_assoc q.p (3 ^ N), Nat.mul_left_comm (3 ^ N) (2 ^ t) (2 ^ N), ← Nat.mul_assoc]
+          rw [h1, Nat.mul_assoc, Nat.mul_comm (3 ^ N * 2 ^ N) b.q, ← Nat.mul_assoc]
+        have hR_eq : b.p * (q.q * 2 ^ N * (3 ^ t * 3 ^ N)) = (b.p * (q.q * 3 ^ t)) * (3 ^ N * 2 ^ N) := by
+          have h1 : q.q * 2 ^ N * (3 ^ t * 3 ^ N) = (q.q * 3 ^ t) * (3 ^ N * 2 ^ N) := by
+            rw [Nat.mul_assoc q.q (2 ^ N), Nat.mul_left_comm (2 ^ N) (3 ^ t) (3 ^ N),
+                Nat.mul_comm (2 ^ N) (3 ^ N), ← Nat.mul_assoc]
+          rw [h1, ← Nat.mul_assoc]
+        rw [hL_eq, hR_eq] at hb_lt
+        exact Nat.lt_of_mul_lt_mul_right hb_lt
+      exact hq_notL (ξ.downward _ b hqb hb_L)
+    -- Combine hbound with 2*q.p + 1 ≤ (2*y t + 1)*q.q and (N + 2) * 2^N ≤ 2 * 3^N!
+    have hpow := three_pow_ge_linear_two_pow N
+    have h2q : 2 * q.q * 2 ^ N < 3 ^ N := by
+      have : 2 * (2 * q.q * 2 ^ N) < 2 * 3 ^ N := by
+        have h1 : 2 * (2 * q.q * 2 ^ N) = (4 * q.q) * 2 ^ N := by
+          rw [← Nat.mul_assoc]; congr 1; omega
+        have h2 : (4 * q.q) * 2 ^ N < (4 * q.q + 2) * 2 ^ N :=
+          Nat.mul_lt_mul_of_pos_right (by omega) (Nat.pow_pos (by omega))
+        exact Nat.lt_of_lt_of_le (by rw [h1]; exact h2) hpow
+      omega
+    -- Multiply (2 * S ε t N + 2 * 2^N) by q.q and compare to 3^N * q.q:
+    have hmul_q : (2 * S ε t N + 2 * 2 ^ N) * q.q < 3 ^ N * q.q := by
+      have h1 : 2 * (3 ^ N * y t + S ε t N) * q.q ≤ 2 * q.p * 3 ^ N := by
+        have := Nat.mul_le_mul_left 2 hbound
+        have hL : 2 * ((3 ^ N * y t + S ε t N) * q.q) = 2 * (3 ^ N * y t + S ε t N) * q.q := by
+          rw [Nat.mul_assoc]
+        have hR : 2 * (q.p * 3 ^ N) = 2 * q.p * 3 ^ N := by rw [Nat.mul_assoc]
+        omega
+      have h2 : (2 * q.p + 1) * 3 ^ N ≤ (2 * y t + 1) * q.q * 3 ^ N :=
+        Nat.mul_le_mul_right (3 ^ N) hq_lt
+      have h3 : 2 * (3 ^ N * y t + S ε t N) * q.q =
+                2 * y t * q.q * 3 ^ N + 2 * S ε t N * q.q := by
+        rw [Nat.mul_add, Nat.add_mul]
+        congr 1
+        rw [Nat.mul_comm (3 ^ N) (y t), ← Nat.mul_assoc 2 (y t) (3 ^ N),
+            Nat.mul_right_comm (2 * y t) (3 ^ N) q.q]
+      have h4 : (2 * y t + 1) * q.q * 3 ^ N = 2 * y t * q.q * 3 ^ N + 3 ^ N * q.q := by
+        rw [Nat.add_mul, Nat.one_mul, Nat.add_mul, Nat.mul_comm q.q (3 ^ N)]
+      have h5 : (2 * q.p + 1) * 3 ^ N = 2 * q.p * 3 ^ N + 3 ^ N := by
+        rw [Nat.add_mul, Nat.one_mul]
+      have h6 : 2 * S ε t N * q.q + 3 ^ N ≤ 3 ^ N * q.q := by omega
+      have h7 : (2 * S ε t N + 2 * 2 ^ N) * q.q = 2 * S ε t N * q.q + 2 * q.q * 2 ^ N := by
+        rw [Nat.add_mul]
+        congr 1
+        rw [Nat.mul_assoc 2 (2 ^ N) q.q, Nat.mul_comm (2 ^ N) q.q, ← Nat.mul_assoc]
+      omega
+    exact Nat.lt_of_mul_lt_mul_right hmul_q
+  -- Shift to a positive seed y(t0) ≥ 1 using ξ.nonempty:
+  obtain ⟨r, hrL⟩ := ξ.nonempty
+  -- Pick t0 = 2 * r.q so (3/2)^t0 * r > 1, forcing y(t0) ≥ 1!
+  let t0 : Nat := 2 * r.q
+  have hyt0 : 1 ≤ y t0 := Classical.byContradiction fun h0 => by
+    have hy0 : y t0 = 0 := by omega
+    obtain ⟨_, ⟨q, hq_lt, hq_notL⟩⟩ := hy t0
+    rw [hy0] at hq_lt
+    -- q < 1/2, while r * (3/2)^t0 ≥ 1 > 1/2 > q ⇒ q ∈ L(ξ.scale32 t0), contradiction!
+    have hpow := three_pow_ge_linear_two_pow t0
+    have hq_lt_r32 : (q.mul23 t0).lt r := by
+      unfold QPos.lt QPos.mul23
+      dsimp only
+      -- Need: q.p * 2^t0 * r.q < r.p * (q.q * 3^t0).
+      -- Since 2*q.p < q.q and (2*r.q + 2)*2^t0 ≤ 2*3^t0 and r.p ≥ 1:
+      have h1 : 2 * (q.p * 2 ^ t0 * r.q) = (2 * q.p) * (r.q * 2 ^ t0) := by
+        rw [Nat.mul_assoc q.p (2 ^ t0) r.q, Nat.mul_comm (2 ^ t0) r.q, ← Nat.mul_assoc]
+      have h2 : (2 * q.p) * (r.q * 2 ^ t0) < q.q * (r.q * 2 ^ t0) :=
+        Nat.mul_lt_mul_of_pos_right (by omega) (Nat.mul_pos r.hq (Nat.pow_pos (by omega)))
+      have h3 : r.q * 2 ^ t0 < 3 ^ t0 := by
+        have hlt1 : 2 * r.q * 2 ^ t0 < (2 * r.q + 2) * 2 ^ t0 :=
+          Nat.mul_lt_mul_of_pos_right (by omega) (Nat.pow_pos (by omega))
+        have hlt2 : 2 * (r.q * 2 ^ t0) < 2 * 3 ^ t0 := by
+          have : 2 * (r.q * 2 ^ t0) = 2 * r.q * 2 ^ t0 := by rw [Nat.mul_assoc]
+          exact Nat.lt_of_lt_of_le (by rw [this]; exact hlt1) hpow
+        omega
+      have h4 : q.q * (r.q * 2 ^ t0) < q.q * 3 ^ t0 :=
+        Nat.mul_lt_mul_of_pos_left h3 q.hq
+      have h5 : q.q * 3 ^ t0 ≤ r.p * (q.q * 3 ^ t0) :=
+        Nat.le_mul_of_pos_left _ r.hp
+      omega
+    exact hq_notL (ξ.downward _ r hq_lt_r32 hrL)
+  refine ⟨fun k => y (t0 + k), fun k => ε (t0 + k),
+          ⟨fun k => hbin (t0 + k), by simpa using hyt0, fun k => ?_⟩, ?_⟩
+  · have h := hstep (t0 + k)
+    have hidx : t0 + (k + 1) = (t0 + k) + 1 := by omega
+    rw [hidx]; exact h
+  · intro k
+    obtain ⟨N, hN1, hN⟩ := hz (t0 + k)
+    refine ⟨N, hN1, ?_⟩
+    have hSeq : ∀ M, S (fun j => ε (t0 + j)) k M = S ε (t0 + k) M := by
+      intro M
+      induction M with
+      | zero => simp [S]
+      | succ m ihm =>
+        simp only [S]; rw [ihm]
+        have hidx : t0 + (k + m) = t0 + k + m := by omega
+        rw [hidx]
+    rw [hSeq N]; exact hN
+
+/-- Helper: S_N(ε, t) / 3^N is non-decreasing in N:
+    S_N(ε, t) * 3^k ≤ S_{N+k}(ε, t). -/
+theorem S_mono_scaled (ε : Nat → Nat) (t N k : Nat) :
+    3 ^ k * S ε t N ≤ S ε t (N + k) := by
+  rw [S_add ε t N k]
+  omega
+
+/-- Half 2 (positive integer Z-admissible orbit ⟹ Mahler Z-number ξ ∈ ℝ_{>0}):
+    Given a positive integer orbit 2*y(t+1) = 3*y(t) + ε(t) (y(0) ≥ 1) with ZAdmissible ε,
+    construct the concrete Dedekind real ξ = y(0) + r_0(ε) ∈ ℝ_{>0} and prove IsMahlerZNumber ξ! -/
+theorem positive_ZAdmissible_orbit_to_mahler_Z_number (y ε : Nat → Nat)
+    (horb : PosOrbit y ε) (hz : ZAdmissible ε) :
+    ∃ ξ : PosReal, IsMahlerZNumber ξ := by
+  -- Concrete Dedekind cut for ξ = y(0) + r_0(ε):
+  -- q ∈ L(ξ) ⟺ ∃ N ≥ 1, q.p * 3^N < (3^N * y 0 + S ε 0 N) * q.q
+  let ξ : PosReal := {
+    L := fun q => ∃ N, 1 ≤ N ∧ q.p * 3 ^ N < (3 ^ N * y 0 + S ε 0 N) * q.q
+    nonempty := by
+      -- 1/2 < 1 ≤ y(0) + r_0(ε)
+      refine ⟨⟨1, 2, by omega, by omega⟩, 1, by omega, ?_⟩
+      dsimp only
+      have hy0 := horb.pos0
+      have h31 : 3 ^ 1 = 3 := by decide
+      rw [h31]; omega
+    bounded := by
+      -- y(0) + 1 ∉ L(ξ) because S_N(ε, 0) < 3^N for all N!
+      refine ⟨⟨y 0 + 1, 1, by omega, by omega⟩, ?_⟩
+      rintro ⟨N, _, hlt⟩
+      dsimp only at hlt
+      have hS := S_add_two_pow_le_three_pow ε horb.bin 0 N
+      have h2pos : 0 < 2 ^ N := Nat.pow_pos (by omega)
+      have h1 : (y 0 + 1) * 3 ^ N = 3 ^ N * y 0 + 3 ^ N := by
+        rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm]
+      omega
+    downward := by
+      intro a b hab ⟨N, hN1, hNb⟩
+      refine ⟨N, hN1, ?_⟩
+      unfold QPos.lt at hab
+      -- a.p * b.q < b.p * a.q and b.p * 3^N < M * b.q ⇒ a.p * 3^N < M * a.q
+      have h1 : a.p * b.q * 3 ^ N < b.p * a.q * 3 ^ N :=
+        Nat.mul_lt_mul_of_pos_right hab (Nat.pow_pos (by omega))
+      have h2 : b.p * 3 ^ N * a.q < (3 ^ N * y 0 + S ε 0 N) * b.q * a.q :=
+        Nat.mul_lt_mul_of_pos_right hNb a.hq
+      have heq1 : b.p * a.q * 3 ^ N = b.p * 3 ^ N * a.q := by
+        rw [Nat.mul_assoc, Nat.mul_comm a.q (3 ^ N), ← Nat.mul_assoc]
+      have hlt : a.p * b.q * 3 ^ N < (3 ^ N * y 0 + S ε 0 N) * b.q * a.q :=
+        Nat.lt_trans h1 (by rw [heq1]; exact h2)
+      have heqL : a.p * b.q * 3 ^ N = b.q * (a.p * 3 ^ N) := by
+        rw [Nat.mul_assoc, Nat.mul_left_comm]
+      have heqR : (3 ^ N * y 0 + S ε 0 N) * b.q * a.q = b.q * ((3 ^ N * y 0 + S ε 0 N) * a.q) := by
+        rw [Nat.mul_assoc, Nat.mul_left_comm]
+      rw [heqL, heqR] at hlt
+      exact Nat.lt_of_mul_lt_mul_left hlt
+    open_cut := by
+      intro a ⟨N, hN1, hNa⟩
+      -- Take b = mid a ((3^N * y 0 + S ε 0 N) / 3^N)
+      let hi : QPos := ⟨3 ^ N * y 0 + S ε 0 N, 3 ^ N,
+                        Nat.add_pos_left (Nat.mul_pos (Nat.pow_pos (by omega)) horb.pos0) _,
+                        Nat.pow_pos (by omega)⟩
+      have hlt : a.lt hi := hNa
+      refine ⟨a.mid hi, QPos.lt_mid hlt, N, hN1, QPos.mid_lt hlt⟩
+  }
+  refine ⟨ξ, fun t => ⟨y t, ?_, ?_⟩⟩
+  · -- Lower bound: ∀ q < y(t), q ∈ L(ξ.scale32 t)
+    intro q hq
+    show ∃ N, 1 ≤ N ∧ (q.mul23 t).p * 3 ^ N < (3 ^ N * y 0 + S ε 0 N) * (q.mul23 t).q
+    refine ⟨t + 1, by omega, ?_⟩
+    -- Exact identity: 2^t * (3^1 * y t + S ε t 1) = 3^(t+1) * y 0 + S ε 0 (t+1)
+    have hid := exact_Z_number_scaling_identity y ε horb.step t 1
+    show q.p * 2 ^ t * 3 ^ (t + 1) < (3 ^ (t + 1) * y 0 + S ε 0 (t + 1)) * (q.q * 3 ^ t)
+    rw [← hid]
+    have hL : q.p * 2 ^ t * 3 ^ (t + 1) = (q.p) * (2 ^ t * (3 * 3 ^ t)) := by
+      have h3 : 3 ^ (t + 1) = 3 * 3 ^ t := by rw [Nat.pow_succ, Nat.mul_comm]
+      rw [h3, Nat.mul_assoc]
+    have hR1 : 2 ^ t * (3 ^ 1 * y t) * (q.q * 3 ^ t) ≤
+               2 ^ t * (3 ^ 1 * y t + S ε t 1) * (q.q * 3 ^ t) :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (by omega))
+    have hR2 : 2 ^ t * (3 ^ 1 * y t) * (q.q * 3 ^ t) = (y t * q.q) * (2 ^ t * (3 * 3 ^ t)) := by
+      have h31 : 3 ^ 1 = 3 := by decide
+      rw [h31]
+      have h1 : 2 ^ t * (3 * y t) * (q.q * 3 ^ t) = (y t * q.q) * (2 ^ t * (3 * 3 ^ t)) := by
+        rw [Nat.mul_comm 3 (y t), ← Nat.mul_assoc (2 ^ t) (y t) 3,
+            Nat.mul_comm (2 ^ t) (y t), Nat.mul_assoc (y t) (2 ^ t) 3,
+            Nat.mul_assoc (y t) (2 ^ t * 3) (q.q * 3 ^ t),
+            Nat.mul_left_comm (2 ^ t * 3) q.q (3 ^ t), ← Nat.mul_assoc (y t) q.q,
+            Nat.mul_assoc (2 ^ t) 3 (3 ^ t)]
+      exact h1
+    have hstrict : q.p * (2 ^ t * (3 * 3 ^ t)) < (y t * q.q) * (2 ^ t * (3 * 3 ^ t)) :=
+      Nat.mul_lt_mul_of_pos_right hq (Nat.mul_pos (Nat.pow_pos (by omega)) (Nat.mul_pos (by omega) (Nat.pow_pos (by omega))))
+    rw [hL]
+    exact Nat.lt_of_lt_of_le hstrict (by rw [← hR2]; exact hR1)
+  · -- Strict upper bound: ∃ q < y(t) + 1/2, ¬ (ξ.scale32 t).L q
+    obtain ⟨N, hN1, hN⟩ := hz t
+    -- Choose q := (3^N * y t + S ε t N + 2^N) / 3^N!
+    let q : QPos := ⟨3 ^ N * y t + S ε t N + 2 ^ N, 3 ^ N,
+                     Nat.add_pos_right _ (Nat.pow_pos (by omega)),
+                     Nat.pow_pos (by omega)⟩
+    refine ⟨q, ?_, ?_⟩
+    · -- 2 * q.p < (2 * y t + 1) * q.q
+      show 2 * (3 ^ N * y t + S ε t N + 2 ^ N) < (2 * y t + 1) * 3 ^ N
+      have hR : (2 * y t + 1) * 3 ^ N = 2 * (3 ^ N * y t) + 3 ^ N := by
+        rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc, Nat.mul_comm (y t) (3 ^ N)]
+      rw [hR]; omega
+    · -- ¬ (ξ.scale32 t).L q: for every M ≥ 1, q * (2/3)^t ≥ y 0 + S_M(ε, 0)/3^M
+      rintro ⟨M, _, hM⟩
+      -- Lift M to K := t + N + M so K ≥ M and K = t + (N + M)
+      let K : Nat := t + N + M
+      have hMK : M ≤ K := by omega
+      obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hMK
+      -- Since S_M/3^M ≤ S_K/3^K, hM implies the same strict inequality at K!
+      have hK : (q.mul23 t).p * 3 ^ K < (3 ^ K * y 0 + S ε 0 K) * (q.mul23 t).q := by
+        rw [hd]
+        have h3 : 3 ^ (M + d) = 3 ^ d * 3 ^ M := by rw [Nat.pow_add, Nat.mul_comm]
+        rw [h3]
+        have hmul : 3 ^ d * ((q.mul23 t).p * 3 ^ M) < 3 ^ d * ((3 ^ M * y 0 + S ε 0 M) * (q.mul23 t).q) :=
+          Nat.mul_lt_mul_of_pos_left hM (Nat.pow_pos (by omega))
+        have hL_eq : (q.mul23 t).p * (3 ^ d * 3 ^ M) = 3 ^ d * ((q.mul23 t).p * 3 ^ M) := by
+          rw [Nat.mul_left_comm]
+        have hSmono : 3 ^ d * S ε 0 M ≤ S ε 0 (M + d) := S_mono_scaled ε 0 M d
+        have hR_le : 3 ^ d * ((3 ^ M * y 0 + S ε 0 M) * (q.mul23 t).q) ≤
+                     (3 ^ d * 3 ^ M * y 0 + S ε 0 (M + d)) * (q.mul23 t).q := by
+          rw [← Nat.mul_assoc, Nat.mul_add, ← Nat.mul_assoc (3 ^ d) (3 ^ M) (y 0)]
+          exact Nat.mul_le_mul_right _ (Nat.add_le_add_left hSmono _)
+        rw [hL_eq]
+        exact Nat.lt_of_lt_of_le hmul hR_le
+      -- Now use exact_Z_number_scaling_identity at (t, N + M):
+      have hid := exact_Z_number_scaling_identity y ε horb.step t (N + M)
+      have hidx : t + (N + M) = K := by omega
+      rw [hidx] at hid
+      -- Also S_{N+M}(ε, t) = 3^M * S_N(ε, t) + 2^N * S_M(ε, t+N) ≤ 3^M * S_N(ε, t) + 2^N * 3^M
+      have hS_ub : S ε t (N + M) ≤ 3 ^ M * (S ε t N + 2 ^ N) := by
+        rw [S_add ε t N M, Nat.mul_add]
+        have hrem := S_add_two_pow_le_three_pow ε horb.bin (t + N) M
+        have h1 : 2 ^ N * S ε (t + N) M ≤ 2 ^ N * 3 ^ M :=
+          Nat.mul_le_mul_left _ (Nat.le_trans (Nat.le_add_right _ _) hrem)
+        rw [Nat.mul_comm (3 ^ M) (2 ^ N)]
+        exact Nat.add_le_add_left h1 _
+      -- Compare LHS and RHS of hK:
+      -- LHS = (3^N * y t + S ε t N + 2^N) * 2^t * 3^K
+      -- RHS = (3^K * y 0 + S ε 0 K) * (3^N * 3^t) = 2^t * (3^(N+M) * y t + S ε t (N+M)) * 3^(t+N)
+      --     ≤ 2^t * (3^M * (3^N * y t + S ε t N + 2^N)) * 3^(t+N) = LHS! Contradiction!
+      show False
+      change (3 ^ N * y t + S ε t N + 2 ^ N) * 2 ^ t * 3 ^ K <
+             (3 ^ K * y 0 + S ε 0 K) * (3 ^ N * 3 ^ t) at hK
+      rw [← hid] at hK
+      have hR_ub : 2 ^ t * (3 ^ (N + M) * y t + S ε t (N + M)) ≤
+                   2 ^ t * (3 ^ M * (3 ^ N * y t + S ε t N + 2 ^ N)) := by
+        apply Nat.mul_le_mul_left
+        have h3NM : 3 ^ (N + M) * y t = 3 ^ M * (3 ^ N * y t) := by
+          rw [Nat.pow_add, Nat.mul_comm (3 ^ N) (3 ^ M), Nat.mul_assoc]
+        rw [h3NM, Nat.mul_add, Nat.mul_add]
+        rw [Nat.mul_add] at hS_ub
+        omega
+      have hR_le : 2 ^ t * (3 ^ (N + M) * y t + S ε t (N + M)) * (3 ^ N * 3 ^ t) ≤
+                   (3 ^ N * y t + S ε t N + 2 ^ N) * 2 ^ t * 3 ^ K := by
+        have h1 := Nat.mul_le_mul_right (3 ^ N * 3 ^ t) hR_ub
+        have hEq : 2 ^ t * (3 ^ M * (3 ^ N * y t + S ε t N + 2 ^ N)) * (3 ^ N * 3 ^ t) =
+                   (3 ^ N * y t + S ε t N + 2 ^ N) * 2 ^ t * 3 ^ K := by
+          have h3K : 3 ^ K = 3 ^ M * (3 ^ N * 3 ^ t) := by
+            have : K = M + (N + t) := by omega
+            rw [this, Nat.pow_add, Nat.pow_add]
+          rw [h3K]
+          have ha : 2 ^ t * (3 ^ M * (3 ^ N * y t + S ε t N + 2 ^ N)) =
+                    (3 ^ N * y t + S ε t N + 2 ^ N) * 2 ^ t * 3 ^ M := by
+            rw [Nat.mul_comm (3 ^ M), ← Nat.mul_assoc, Nat.mul_comm (2 ^ t)]
+          rw [ha, Nat.mul_assoc]
+        rw [← hEq]
+        exact h1
+      omega
+
+/-- MASTER KERNEL-VERIFIED BIDIRECTIONAL EQUIVALENCE:
+    Mahler's 1968 Z-number conjecture over ℝ_{>0} (concrete Dedekind reals `PosReal`)
+    holds if and only if there is no positive integer 3/2-orbit with a Z-admissible word! -/
+theorem full_mahler_iff_positive_ZAdmissible_orbit :
+    (∃ ξ : PosReal, IsMahlerZNumber ξ) ↔ (∃ y ε, PosOrbit y ε ∧ ZAdmissible ε) :=
+  ⟨fun ⟨ξ, hZ⟩ => mahler_Z_number_to_positive_ZAdmissible_orbit ξ hZ,
+   fun ⟨y, ε, horb, hz⟩ => positive_ZAdmissible_orbit_to_mahler_Z_number y ε horb hz⟩
+
 #print axioms orbit_tail_identity
 #print axioms shift_to_positive_seed
 #print axioms exact_Z_number_scaling_identity
@@ -551,5 +1133,8 @@ theorem word_level_converse_false :
 #print axioms w35_is_ZAdmissible
 #print axioms w35_not_in_any_KK1
 #print axioms word_level_converse_false
+#print axioms mahler_Z_number_to_positive_ZAdmissible_orbit
+#print axioms positive_ZAdmissible_orbit_to_mahler_Z_number
+#print axioms full_mahler_iff_positive_ZAdmissible_orbit
 
 end MahlerZAdmissible
