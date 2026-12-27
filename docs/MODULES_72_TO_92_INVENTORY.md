@@ -53,7 +53,7 @@ Every module listed below resides in [`lean/CoEvolutionaryLeash/`](../lean/CoEvo
 
 ---
 
-## 5. Additional Analytic & Computational Results (Outside Pure Elementary Lean 4)
-- **Equidistribution & $Z(X) = o(X^{\log_2(3/2)})$:** Combining `telescoping_s_unit_forward` (Module #89) with Evertse–van der Poorten–Schlickewei gives $A_K/3^K \Rightarrow \mathrm{Leb}[0,1]$, $A_K \bmod 2^{L'} \Rightarrow \mathrm{Unif}(\mathbb{Z}/2^{L'}\mathbb{Z})$, and $Z(X) = o(X^{\log_2(3/2)})$.
-- **Sharpened Fixed-Dim $p$-Adic Subspace Theorem:** Combining `zero_run_pow3_dvd` (Module #91) with Schlickewei (1977) gives $\#\{j \in [N, (1+\theta)N) : d_j = 1\} \to \infty$ for every $\theta > \log_2(3/2) \approx 0.58496$, eliminating all $N_1(n) = O(\log n)$ and geometric-spacing models.
-- **Exhaustive Exact C++ Certificates:** $I_K = \emptyset$ for all $K = 15, \dots, 34$ (eliminating all $1 \le a < 2^{32}$), $D(15) = 165$ (forcing $s_2(Y_n) \ge 16$ on every odd state of any hypothetical survivor), and $\mu^{\ast}(10,7) = 50 < (3/2)^{10}$, $\mu^{\ast}(11,8) = 67$.
+## 5. External Analytic & Computational Results *(Not Formalized in Lean 4 and Not Bundled in This Repository)*
+- **Equidistribution & $Z(X) = o(X^{\log_2(3/2)})$ *(External — conditional on Evertse–van der Poorten–Schlickewei)*:** Combining `telescoping_s_unit_forward` (Module #89) with external $S$-unit theory gives $A_K/3^K \Rightarrow \mathrm{Leb}[0,1]$, $A_K \bmod 2^{L'} \Rightarrow \mathrm{Unif}(\mathbb{Z}/2^{L'}\mathbb{Z})$, and $Z(X) = o(X^{\log_2(3/2)})$.
+- **Sharpened Fixed-Dim $p$-Adic Subspace Theorem *(External — conditional on Schlickewei 1977)*:** Combining `zero_run_pow3_dvd` (Module #91) with Schlickewei (1977) gives $\#\{j \in [N, (1+\theta)N) : d_j = 1\} \to \infty$ for every $\theta > \log_2(3/2) \approx 0.58496$, eliminating all $N_1(n) = O(\log n)$ and geometric-spacing models.
+- **External C++ Enumerations *(Not included in this repository / not Lean-verified)*:** Separate C++ computations report $I_K = \emptyset$ for $K = 15, \dots, 34$, $D(15) = 165$, and $\mu^{\ast}(10,7) = 50 < (3/2)^{10}$, $\mu^{\ast}(11,8) = 67$.

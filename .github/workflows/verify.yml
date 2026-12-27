@@ -10,7 +10,7 @@ on:
       mode:
         description: 'Verification mode (quick or full)'
         required: false
-        default: 'quick'
+        default: 'full'
         type: choice
         options:
           - quick
@@ -48,5 +48,5 @@ jobs:
 
       - name: Fetch Mathlib olean cache and verify proofs
         run: |
-          MODE="${{ github.event.inputs.mode || 'quick' }}"
+          MODE="${{ github.event.inputs.mode || 'full' }}"
           ./verify_all.sh --"$MODE"

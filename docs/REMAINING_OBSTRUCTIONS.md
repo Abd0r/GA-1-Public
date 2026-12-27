@@ -83,7 +83,7 @@ The formalization in [`SpanLimitedAndCovolumeExclusionTheorems.lean`](../lean/Co
 
 ## 1i. Round 8 / Round 13 Closure (`PROVEN`, Module #53 — Row-Differenced & Single-Spike Covolume Exclusion)
 
-The formalization in [`RowDifferencedCovolumeExclusionTheorems.lean`](../lean/CoEvolutionaryLeash/RowDifferencedCovolumeExclusionTheorems.lean) (**Module #53**, completing **53 kernel-verified Lean 4 modules**) formalizes all Round 13 breakthroughs:
+The formalization in [`RowDifferencedCovolumeExclusionTheorems.lean`](../lean/CoEvolutionaryLeash/RowDifferencedCovolumeExclusionTheorems.lean) (**Module #53**; repo now at **92** standalone modules) formalizes all Round 13 breakthroughs:
 
 1. **Gram Determinant Bounds & $M = L + 2$ Optimality (`PROVEN`, `gram_det_le_prod_row_sq_norm`, `gram_det_unit_triangular_eq`, `gram_det_orth_proj_bound`, `gram_det_optimal_aspect_ratio_monotone`):** Proves Hadamard's inequality, unimodular invariance ($\det U = 1$), the closed-form orthogonal-projection bound $\det(AA^T) \le \prod_i (\|A_i\|_2^2 - \sum_{p \in P(i)} \langle A_i, A_p \rangle^2 / \|A_p\|_2^2)$, and column-extension monotonicity $\det(A_{\mathrm{trunc}} A_{\mathrm{trunc}}^T) \le \det(A A^T)$ confirming $M = L + 2$ is uniquely optimal.
 2. **Master Bridge (`PROVEN`, `asymptotic_gram_det_infinite_orbit_exclusion`):** Combines `orbit_infinitely_many_nonsingular_hankel` (Module #45) and `gram_det_covolume_exclusion` (Module #52) at $M = L + 2$: $\det(W_{L, L+2} W_{L, L+2}^T) \le C \theta^L$ ($\theta < 16/9$, $\forall L \ge L_0$) unconditionally yields `False`.
@@ -308,16 +308,15 @@ The Co-Evolutionary Leash program (71 kernel-verified Lean 4 modules) has fully 
 
 Since the original Dec 11 Round-42 snapshot above, **Modules #72–#92** (see [`MODULES_72_TO_92_INVENTORY.md`](MODULES_72_TO_92_INVENTORY.md)) resolved several previously listed open items and sharpened the remaining frontier into two exact single-orbit regimes:
 
-### Newly Eliminated Classes (Previously Open or Unformalized)
-1. **Paperfolding & All 1-Hole Toeplitz Words** (previously listed as open): Unconditionally eliminated by **Module #91** (`BeyondSturmianDioAndLCPTheorems.no_unbounded_8_5_stammering`) via $\mathrm{dio}^{\ast}(d(a)) \le \log_2 3 < 8/5 < \varphi$.
-2. **All 3-Letter Arnoux–Rauzy / Episturmian Words & All `11`-Free Binary Substitution Fixed Points**: Unconditionally eliminated by **Module #91** (`no_unbounded_13_8_stammering` and `no_unbounded_8_5_stammering`).
-3. **All Eventually Sturmian / Quasi-Sturmian Words & Strict Global Spread $\le 1/3$**: Formalized in **Module #82** (`Arch4253SturmianStrictSpread.lean`).
-4. **All $N_1(n) = O(\log n)$ / Geometric-Spacing Sparse Orbits ($j_{k+1} = (1+\delta)j_k + O(1)$)**: Eliminated by combining **Module #91** (`zero_run_pow3_dvd`) with the fixed-dimensional $p$-adic Subspace Theorem ($\#\{j \in [N, (1+\theta)N) : d_j = 1\} \to \infty$ for every $\theta > \log_2(3/2)$).
-5. **All $1 \le a < 2^{32}$ and All Odd States with Binary Popcount $s_2(Y_n) \le 15$**: Eliminated by **Module #89** (`finite_scale_elimination`) + exhaustive $I_K = \emptyset$ ($K = 15..34$) and $D(15) = 165$.
+### Newly Eliminated Classes (Modules #72–#92 + Paper-Level / External Corollaries)
+1. **All $(8/5)$-Stammering & $(13/8)$-Stammering Orbits (Lean-Verified in Module #91):** `BeyondSturmianDioAndLCPTheorems.no_unbounded_8_5_stammering` and `no_unbounded_13_8_stammering` unconditionally exclude all positive integer orbits with unbounded $(8/5)$- or $(13/8)$-stammering. *(Paper-level combinatorial corollary, not formalized by name in Lean: since 3-letter Arnoux–Rauzy / Tribonacci words have $\mathrm{dio}^{\ast} \ge 13/8$ and 1-hole Toeplitz / paperfolding words and `11`-free binary substitution fixed points have $\mathrm{dio}^{\ast} \ge \varphi > 8/5$, those classes are eliminated as corollaries; Baum–Sweet remains open.)*
+2. **All Eventually Sturmian / Quasi-Sturmian Words & Strict Global Spread $\le 1/3$ (Lean-Verified in Module #82):** Formalized in `Arch4253SturmianStrictSpread.lean`.
+3. **All $N_1(n) = O(\log n)$ / Geometric-Spacing Sparse Orbits ($j_{k+1} = (1+\delta)j_k + O(1)$) *(External / Conditional on Schlickewei 1977)*:** Combining **Module #91** (`zero_run_pow3_dvd`, Lean-verified) with Schlickewei's fixed-dimensional $p$-adic Subspace Theorem (external, not formalized in Lean) yields $\#\{j \in [N, (1+\theta)N) : d_j = 1\} \to \infty$ for every $\theta > \log_2(3/2)$.
+4. **Finite-Scale Elimination Principle (Lean-Verified in Module #89) + External C++ Certificates *(Outside Repo / Not Lean-Verified)*:** Module #89 (`finite_scale_elimination`) proves $I_K = \emptyset \implies$ no immortal $1 \le a < 2^K$ in Lean. External C++ enumerations (not included in this repository) report $I_K = \emptyset$ for $K = 15..34$ and $D(15) = 165$.
 
 ### Exact Remaining Open Frontier (Full Mahler $Z$-Number Conjecture)
 Two single-orbit regimes remain unrefuted by all 92 Lean 4 modules and all 36 sealed barriers:
 1. **Model (a) — Dense Bounded-Return $\{0, 100\}^{\mathbb{N}}$:** Non-3-AR, non-1-hole-Toeplitz, non-binary-substitution, $\mathrm{dio}^{\ast} \le \log_2 3$, $p_d(n) \ge 1.7095n$, sub-critical dimension sum $0.8994 < 1$.
 2. **Model (b') — Zero-Density Sparse Output with Unbounded Ones per $[N, 1.585N)$:** e.g., $N_1(n) = \Theta(\log n \log\log n)$ or $n^\alpha$.
 
-Both regimes are simultaneously eliminated by any unconditional proof of the **Twisted Binary–Ternary Intersection** target ($I_K = \emptyset$ for infinitely many $K$, Module #89) or **Target B** ($\liminf_{N\to\infty} \max_{N \le n \le 10N} D_n^{\mathrm{pop}}(1/4) \le 0$, Module #90).
+Sufficient paper-level targets for closing both regimes are proving $I_K = \emptyset$ for infinitely many $K$ (finite-scale reduction formalized in Module #89) or Target B $\liminf_{N\to\infty} \max_{N \le n \le 10N} D_n^{\mathrm{pop}}(1/4) \le 0$ (cell/iterated transfers formalized in Module #90).

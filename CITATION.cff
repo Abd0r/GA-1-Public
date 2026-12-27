@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or research framework, please cite it as below."
+type: software
+title: "Grounding Algebra 1 (GA-1): Tri-Adic Structure, Symbolic Lattice Annihilators, and Sharp Obstruction Map of Mahler's Z-Number Problem"
+authors:
+  - family-names: "Ali"
+    given-names: "Syed Abdur Rehman"
+    email: "ra2157218@gmail.com"
+    orcid: "https://orcid.org/0009-0004-6611-2918"
+repository-code: "https://github.com/Abd0r/GA-1-Public"
+license: MIT
+date-released: 2026-12-27
+keywords:
+  - "Mahler Z-numbers"
+  - "Lean 4"
+  - "formal verification"
+  - "number theory"
+  - "2-adic analysis"
+  - "symbolic lattice annihilators"
