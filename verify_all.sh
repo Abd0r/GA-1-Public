@@ -5,9 +5,9 @@ set -euo pipefail
 # GA-1 Public Independent Verification Script
 # ==============================================================================
 # Usage:
-#   ./verify_all.sh              # Default: --full (token audit + GA1 + all 72 modules)
-#   ./verify_all.sh --full       # Token audit + lake build GA1 + all 72 modules
-#   ./verify_all.sh --quick      # Token audit + lake build GA1 + 9 flagship modules (#62,#63,#65,#67,#68,#69,#70,#71,#72)
+#   ./verify_all.sh              # Default: --full (token audit + GA1 + all 92 modules)
+#   ./verify_all.sh --full       # Token audit + lake build GA1 + all 92 modules
+#   ./verify_all.sh --quick      # Token audit + lake build GA1 + 14 flagship modules (#62,#63,#65,#67,#68,#69,#70,#71,#72,#73,#89,#90,#91,#92)
 #   ./verify_all.sh --audit-only # Step 1 only: zero-sorry / zero-admit / zero-native_decide / zero-custom-axiom scan
 # ==============================================================================
 
@@ -209,16 +209,21 @@ FLAGSHIP_MODULES=(
   "CoEvolutionaryLeash/StateEntropyObstructionAndReciprocityTheorems.lean"
   "CoEvolutionaryLeash/PigeonholeComplexityDualityAndDegreeDCollapseTheorems.lean"
   "CoEvolutionaryLeash/UnconditionalStretchedExpEndToEndTheorems.lean"
+  "CoEvolutionaryLeash/MahlerZAdmissibleEquivalenceTheorems.lean"
+  "CoEvolutionaryLeash/TwistedBinaryTernaryIntersectionTheorems.lean"
+  "CoEvolutionaryLeash/HighBitZeroWallAndTargetBTheorems.lean"
+  "CoEvolutionaryLeash/BeyondSturmianDioAndLCPTheorems.lean"
+  "CoEvolutionaryLeash/TwoPrimeTensorAdaptiveQAndOddCharTheorems.lean"
 )
 
 MODULES=()
 if [ "$MODE" = "quick" ]; then
   echo ""
-  echo "--- Verifying 9 Flagship Co-Evolutionary Leash Modules (--quick) ---"
+  echo "--- Verifying 14 Flagship Co-Evolutionary Leash Modules (--quick) ---"
   MODULES=("${FLAGSHIP_MODULES[@]}")
 else
   echo ""
-  echo "--- Verifying ALL 72 Standalone Co-Evolutionary Leash Modules (--full) ---"
+  echo "--- Verifying ALL 92 Standalone Co-Evolutionary Leash Modules (--full) ---"
   while IFS= read -r f; do
     MODULES+=("$f")
   done < <(find CoEvolutionaryLeash -maxdepth 1 -name '*.lean' | sort)

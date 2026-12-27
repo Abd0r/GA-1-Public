@@ -1,22 +1,22 @@
 ---
-title: "Co-Evolutionary Symbolic Lattice Annihilators for Mahler's Z-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules"
+title: "Co-Evolutionary Symbolic Lattice Annihilators for Mahler's Z-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 92 Machine-Checked Lean 4 Modules"
 author: "Syed Abdur Rehman Ali"
-date: "2026-12-10"
-scope: "GA-1 Project — Foundational Laws 23–73 (318 audited declarations) & Benchmark B Closure Rounds 1–42 (71 Lean 4 Modules, Zero sorry, Standard Axioms Only)"
+date: "2026-12-27"
+scope: "GA-1 Project — Foundational Laws 23–73 (318 audited declarations) & 92 Standalone Lean 4 Modules (Rounds 1–42, Bridge A, Arch 4253, Twisted Intersection & Target B; Zero sorry, Standard Axioms Only)"
 ---
 
-# Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules
+# Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 92 Machine-Checked Lean 4 Modules
 
 **Author:** Syed Abdur Rehman Ali (Independent Researcher, India)  
 **Email:** `ra2157218@gmail.com`  
 **ORCID:** [0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
-**Date:** December 10, 2026  
+**Date:** December 27, 2026  
 
 ---
 
 ## Abstract
 
-We present the unified, machine-verified framework of **Grounding Algebra 1 (GA-1)** and its **Benchmark B Closure / Co-Evolutionary Leash** program for Kurt Mahler's 1968 $Z$-number problem ($\{\xi (3/2)^n\} \in [0, 1/2)$ for all $n \ge 0$) and its companion $(3, 4)$ integer-coordinate map ($3 N_{n+1} = 4 N_n + s_n$, halting on $N_n \equiv 1 \pmod 3$). Building upon the foundational Tri-Adic Grounding Space $\mathcal{X}_{2,3,\infty}$ and **Laws 23–73** (318 kernel-verified Lean 4 declarations in `GA1/Audit.lean`), we establish a **71-module** standalone zero-`sorry` Lean 4 formalization across Rounds 1–42—relying exclusively on standard axioms `[propext, Classical.choice, Quot.sound]` with zero `sorry` and zero `native_decide`—achieving five principal advances:
+We present the unified, machine-verified framework of **Grounding Algebra 1 (GA-1)** and its **Benchmark B Closure / Co-Evolutionary Leash** program for Kurt Mahler's 1968 $Z$-number problem ($\{\xi (3/2)^n\} \in [0, 1/2)$ for all $n \ge 0$) and its companion $(3, 4)$ integer-coordinate map ($3 N_{n+1} = 4 N_n + s_n$, halting on $N_n \equiv 1 \pmod 3$). Building upon the foundational Tri-Adic Grounding Space $\mathcal{X}_{2,3,\infty}$ and **Laws 23–73** (318 kernel-verified Lean 4 declarations in `GA1/Audit.lean`), we establish a **92-module** standalone zero-`sorry` Lean 4 formalization across Rounds 1–42, Bridge A, Arch 4253, and the Twisted Binary–Ternary Intersection / Target B campaigns—relying exclusively on standard axioms `[propext, Classical.choice, Quot.sound]` with zero `sorry` and zero `native_decide`—achieving five principal advances:
 
 1. **Sharp Complexity & Universal Seed-Bound Upgrades:** Two-Branch Sharpened Theorem C raises the universal linear-complexity floor to $L_{\mathrm{lin}}(N)/N \ge 1 - 1/\log_2 3 \approx 0.369070$ (Module #44); a 5-line Pigeonhole Multi-Visit theorem raises the block-complexity floor to $\liminf p_b(B)/B \ge \frac{K}{K+1}\log_{3/2}(2) \approx 1.7095(1 - \frac{1}{K+1})$ (Round 41B, Module #71, sharpening Theorem D's $1.5375$); Beatty-clustered dominance establishes universal $2^{\Omega(K^2)}$ seed lower bounds for all positive integer and $\mathbb{Z}_{(2)}$-rational $\{K, K+1\}$ orbits (Modules #50, #58; $y_0 \ge 2^{493}$ at $K=200$, $y_0 \ge 2^{2070}$ at $K=400$); and dyadic Haar-slope energy conservation ($\le 1/4$) yields full-measure 50/50 **cubic** $2^{\Omega(K^3)}$ seed bounds ($y_0 \ge 2^{1400}$ at $K=200$, Module #65).
 2. **Structured, Automatic, & Subshift Exclusions (Zero Subspace Theorem / Zero Adamczewski–Faverjon):** Unconditional general-$q$ Mayer–Vietoris and Sturmian leashes (Modules #45–#48); Converse Rigidity and the Universal 2-Way Dichotomy via sharp $+12/+4/+2$ strict $D$-contractions (Modules #56–#57); elementary zero-log Golden-Ratio Tschakaloff Padé exclusion of **all** eventually-quadratic alternating $\{g_1, g_2\}$ gap words (Modules #59–#60); unified Diophantine-exponent exclusion for $\operatorname{dio}(\varepsilon) > \log_2 3$ (Sturmian, Tribonacci $\approx 2.1915$, Thue–Morse $5/3$) plus height-1 Padé exclusion of Thue–Morse over all $\mathbb{Z}_{(2)}$-rational orbits (Module #61); **unconditional exclusion of Rudin–Shapiro $\{K, K+1\}$** ($\operatorname{dio} = 3/2 < \log_2 3$) for all $K \ge 1$ and all positive & $\mathbb{Z}_{(2)}$-rational orbits via $\operatorname{Sym}^2$ bivariate Mahler iteration and a kernel-verified `ZMod 7` $72 \times 72$ Cramer certificate (Module #62); and exact Golden-Mean subshift geometry ($\operatorname{diam}(F_K^{(\mathrm{GM})}) > 1/3$, ultrametric capacity $U_2 = K + \sqrt{K(2K+1)}$, Module #66).
@@ -320,3 +320,17 @@ Every compiled Lean 4 module in both repositories compiles with **exit code 0**,
 | **#67–#69** | `SparseBinomialStaircaseExclusionTheorems` (18), `CoEvolvingL1BallStretchedExpExclusionTheorems` (18), `SparseFamily129Geom130ExclusionTheorems` (26) | Sparse height-1 binomial ($r \ge 1.38$, $\Omega_{\mathrm{staircase}, 2}$), Co-Evolving $\ell_1$-Ball Stretched-Exponential Annihilator (beating Schlickewei 1977), and 34-term height-3 `family_129_m34` (`geom 1.30`, $\Omega_{\mathrm{staircase}, 34}$) |
 | **#70** | `StateEntropyObstructionAndReciprocityTheorems` (16) | Theorem 1B state-entropy obstruction, exact $D_{\mathrm{lin}}/D_{\mathrm{chord}}$, full-$M_n$ reciprocity, Law 72 §4 no-splitting |
 | **#71** | `PigeonholeComplexityDualityAndDegreeDCollapseTheorems` (50 thms: `pigeonhole_block_complexity_bound`, `subcritical_linear_complexity_no_positive_orbit`, `sharp_duality_rat_identity`, `meet_in_the_middle_iff`, `degree_d_contrapositive_collapse`, `quadratic_vanishing_discriminant_eq_sq`, `base3_carry_poly_exists_unique`, `base3_canonical_eval_two_mono`) | 5-line Pigeonhole block-complexity floor ($1.7095(1-\frac{1}{K+1})$), Exact Sharp Duality Identity, Generalized Degree-$d$ Contrapositive Collapse ($\Delta = \square$), and exact base-3 carry polynomial conservation |
+
+
+---
+
+## Addendum (Modules #72–#92, December 27, 2026)
+
+- **Modules #72–#73:** `UnconditionalStretchedExpEndToEndTheorems` (zero-`hgrow` $\beta = 3/4$ end-to-end exclusion with constructive non-vacuity witness) and `MahlerZAdmissibleEquivalenceTheorems` (full bidirectional Dedekind $\mathbb{R}_{>0}$ Mahler $Z$-number $\leftrightarrow$ $Z$-admissible orbit equivalence, gap laws, and $\{K, K+1\}$ word-level converse refutation).
+- **Modules #74–#77 (Bridge A, 88 theorems):** `BridgeA_Cycles38to96_Core` (`28`), `BridgeA_Cycles94to97_Lifts` (`17`), `BridgeA_Seam1_Seam4` (`26`), and `BridgeA_Seam2_A98_A102` (`17`).
+- **Modules #78–#88 (Arch 4253 Pure-Lean Cores, 563 theorems):** `Arch4253ZeroRunCRT` (`37`), `Arch4253HermitePade` (`34`), `Arch4253StammeringKill` (`36`), `Arch4253SubspaceAlgebraicCore` (`41`), `Arch4253SturmianStrictSpread` (`48`: universal Sturmian stammering & strict global spread $> 1/3$), `Arch4253RankOneObstruction` (`43`), `Arch4253DoubleLockCore` (`47`), `Arch4253OrbitLatticeCore` (`43`), `Arch4253DrainDescentCore` (`91`), `Arch4253CarryShadowCore` (`70`), and `Arch4253SignedCarryGreedyCore` (`73`).
+- **Modules #89–#92 (Twisted Binary–Ternary Intersection, High-Bit Zero-Wall / Target B, Beyond-Sturmian $\operatorname{dio}^*$/LCP, $6\times 6$ Tensor & Adaptive $\mathbb{Q}$, 129 theorems):**
+  - `TwistedBinaryTernaryIntersectionTheorems` (`51`): exact reserve conservation $\sum R(w) = 3^m$, $(3/2)^m \le |W_m| < 3(3/2)^m$, two-sided collapse $Y_n \in A_{K_n} \cap B_{L_n}$, integer power-saving sub-critical dimension gap $19/289$, finite-scale elimination ($I_K = \emptyset \implies$ no immortal $a < 2^K$), and telescoping $S$-unit identities.
+  - `HighBitZeroWallAndTargetBTheorems` (`38`): $S(2^m, m+L) \le \mu^*(K,L)N(m-K)$, exact Target B transfer $16L_{n+1} = 15L_n + 6D_n$, upper-lift conservation $16J_{n+1} = 3L_n - 2D_n$, interior contraction $5\cdot 15^4 < 4\cdot 16^4$, and 2-adic Hensel defeat phases $2^m \mid (15\cdot 3^r + 1)$ and $2^m \mid (27\cdot 3^r + 13)$.
+  - `BeyondSturmianDioAndLCPTheorems` (`27`): exact $2^L \mid (Y_s - Y_r) \iff d[r:r+L] = d[s:s+L]$, master bound $2^{L+s} < (a+1)3^s$ killing all $(13/8)$-stammering (3-letter AR/Tribonacci) and $(8/5)$-stammering (1-hole Toeplitz / paperfolding & `11`-free binary substitution fixed points), zero-run $3^m \mid Y_{n+m}$, and Global Master Burst Equation.
+  - `TwoPrimeTensorAdaptiveQAndOddCharTheorems` (`13`): bijective $6\times 6$ two-prime permutation tensor, odd-character mod-8 Kronecker transition $\chi_4(O_{n+1}) = (-2/O_n)$, mod-19 triple-shift confinement $\{0, 6, 10\}$, positive-resampling minimax, and Adaptive $\mathbb{Q}$ Radon–Nikodym cell identity.

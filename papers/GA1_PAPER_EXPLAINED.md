@@ -1,24 +1,24 @@
 ---
-title: "Co-Evolutionary Symbolic Lattice Annihilators for Mahler's Z-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules"
+title: "Co-Evolutionary Symbolic Lattice Annihilators for Mahler's Z-Number Problem, Part I: A Self-Contained Guide to 92 Machine-Checked Lean 4 Modules"
 author: "Syed Abdur Rehman Ali"
-date: "2026-12-10"
+date: "2026-12-27"
 edition: "Version 2 — Accessible, Self-Contained Companion Edition (GA-1 Project)"
-scope: "Foundational GA-1 Laws 23–73 (318 audited declarations) & Benchmark B Closure Rounds 1–42 (71 Lean 4 Modules, Zero sorry, Standard Axioms Only)"
+scope: "Foundational GA-1 Laws 23–73 (318 audited declarations) & 92 Standalone Lean 4 Modules (Rounds 1–42, Bridge A, Arch 4253, Twisted Intersection & Target B; Zero sorry, Standard Axioms Only)"
 ---
 
-# Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules
+# Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 92 Machine-Checked Lean 4 Modules
 
 **Author:** Syed Abdur Rehman Ali (Independent Researcher, India)  
 **Email:** `ra2157218@gmail.com`  
 **ORCID:** [0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
-**Date:** December 10, 2026  
+**Date:** December 27, 2026  
 **Edition:** Version 2 — Accessible, Self-Contained Companion Edition (companion to `GA1_PAPER.md` / `GA1_Mahler_Z_Numbers.pdf`)
 
 ---
 
 ## Abstract
 
-This companion edition explains—from scratch, with concrete numerical examples, plain-English intuition boxes, and complete step-by-step proofs—the machine-verified mathematical program of **Grounding Algebra 1 (GA-1)** and its **Benchmark B Closure / Co-Evolutionary Leash** architecture for Kurt Mahler's 1968 $Z$-number problem ($\{\xi (3/2)^n\} \in [0, 1/2)$ for all $n \ge 0$). Every major theorem in this paper is backed by a standalone, zero-`sorry`, zero-`native_decide` Lean 4 proof relying exclusively on standard axioms `[propext, Classical.choice, Quot.sound]` across **318 foundational declarations** (`GA1/Audit.lean`, Laws 23–73) and **71 Benchmark B Closure modules** (Rounds 1–42).
+This companion edition explains—from scratch, with concrete numerical examples, plain-English intuition boxes, and complete step-by-step proofs—the machine-verified mathematical program of **Grounding Algebra 1 (GA-1)** and its **Benchmark B Closure / Co-Evolutionary Leash** architecture for Kurt Mahler's 1968 $Z$-number problem ($\{\xi (3/2)^n\} \in [0, 1/2)$ for all $n \ge 0$). Every major theorem in this paper is backed by a standalone, zero-`sorry`, zero-`native_decide` Lean 4 proof relying exclusively on standard axioms `[propext, Classical.choice, Quot.sound]` across **318 foundational declarations** (`GA1/Audit.lean`, Laws 23–73) and **92 standalone Lean 4 modules** (Rounds 1–42, Bridge A, Arch 4253, and Twisted Binary–Ternary Intersection / Target B).
 
 Among our flagship results, we present complete self-contained proofs of:
 1. **Universal Complexity & Cubic Seed Bounds:** The 5-line Pigeonhole Multi-Visit block-complexity floor ($\liminf p_b(B)/B \ge \frac{K}{K+1}\log_{3/2}(2) \approx 1.7095(1 - \frac{1}{K+1})$, Round 41B / Module #71), Two-Branch Sharpened Theorem C ($L_{\mathrm{lin}}(N)/N \ge 1 - 1/\log_2 3 \approx 0.369070$, Module #44), universal $2^{\Omega(K^2)}$ seed bounds (Modules #50, #58), and full-measure 50/50 **cubic** $2^{\Omega(K^3)}$ seed bounds via Dyadic Haar Energy conservation ($y_0 \ge 2^{1400}$ at $K=200$, Module #65).
@@ -474,3 +474,15 @@ Combined with super-exponential covolume blow-up $\operatorname{covol}(\Lambda)^
 | **Modules #63, #67–#69** ($\Omega_{\mathrm{sparse}}$, $\Omega_{\mathrm{staircase}, 2/34}$, density zero, Mahler bridge, Co-Evolving $\ell_1$-Ball $\beta > 1/2$ & $2^{A\sqrt{k}}$) | `100% PROVEN` | Strictly beats Schlickewei (1977) where $e_{k+1}/e_k \to 1$; 3 disjoint positive-entropy classes. |
 | **Modules #64, #70, #71 + Rounds 20–42** (Tightness of $\beta = 1/2$, Thm 1B, Sharp Duality, Degree-$d$ $\Delta = \square$, 26 Closed Barriers) | `100% PROVEN` | Complete sharp obstruction map of all 26 tested paradigms. |
 | **Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant positive entropy; `Cubic gap`, `Raw V_sqrt`, Baum–Sweet, Paperfolding)** | **`OPEN`** | **One-way reduction to Mahler $Z$-numbers for all $K \ge 3$ (Module #63; full Mahler $\iff$ unrestricted $Z$-admissible wall $r_t(\varepsilon) < 1/2$).** |
+
+
+---
+
+## Addendum (Modules #72–#92, December 27, 2026)
+
+Since Round 42 (Module #71), **21 additional standalone zero-`sorry` Lean 4 modules** have been kernel-verified in `lean/CoEvolutionaryLeash/` (totaling **92 standalone modules / 128 audited Lean 4 files**, all passing `./verify_all.sh --audit-only` with 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 custom `axiom`):
+- **Modules #72–#73:** Zero-`hgrow` $\beta = 3/4$ end-to-end exclusion (`UnconditionalStretchedExpEndToEndTheorems`) and full bidirectional Dedekind $\mathbb{R}_{>0}$ Mahler $Z$-number $\leftrightarrow$ $Z$-admissible equivalence (`MahlerZAdmissibleEquivalenceTheorems`).
+- **Modules #74–#77 (Bridge A, 88 theorems)** and **Modules #78–#88 (Arch 4253, 563 theorems):** Zero-run $3^{s+1}$ CRT, Hermite–Padé, periodic-shadowing repulsion, universal Sturmian strict spread $> 1/3$, rank-1 obstruction, double-lock, orbit-lattice spectral gap, drain descent, carry-shadow, and signed-carry greedy core.
+- **Modules #89–#92 (129 theorems):** Twisted Binary–Ternary Intersection (`TwistedBinaryTernaryIntersectionTheorems`), High-Bit Zero-Wall & Target B (`HighBitZeroWallAndTargetBTheorems`), Beyond-Sturmian $\operatorname{dio}^* \le \log_2 3$ & exact LCP (`BeyondSturmianDioAndLCPTheorems`, unconditionally eliminating 3-letter AR/Tribonacci, 1-hole Toeplitz / paperfolding, and `11`-free binary substitution fixed points), and $6\times 6$ Two-Prime Tensor / Adaptive $\mathbb{Q}$ / Odd-Character / Mod-19 Triple-Shift (`TwoPrimeTensorAdaptiveQAndOddCharTheorems`).
+
+See [`docs/MODULES_72_TO_92_INVENTORY.md`](../docs/MODULES_72_TO_92_INVENTORY.md) for the complete theorem-by-theorem index.

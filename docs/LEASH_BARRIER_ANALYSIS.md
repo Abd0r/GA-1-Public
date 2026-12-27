@@ -142,3 +142,23 @@ Eight structural barriers limit how far linear/polynomial Hankel-kernel methods 
 - **Sanity Filter (`PROVEN`):** Any theorem proved solely from $2 y_{t+1} = 3 y_t + \varepsilon_t$ with $\varepsilon_t \in \{0, 1\}$ and $y_0 \ge 1$ MUST be satisfied by the genuine dense $3/2$-orbit starting at $y_0 = 1$ (`probe_coevolving_laws.py`, `verify_theorem_c.py`).
 - Consequently, no law that ignores $\{K, K+1\}$ sparsity (or $K \ge 2$ gap constraints) can derive a contradiction; such laws can only produce universal lower bounds on complexity (like Theorem B's $1.709511 L$ and Sharpened Theorem C's $0.369070 N$).
 - Any closure of Benchmark B MUST couple the universal 2-adic/Archimedean leash with a **sparsity-specific compression** that fails on dense orbits (`UNRESOLVED` at the global $K \to \infty$ level).
+
+
+---
+
+## Addendum (Modules #74–#92, Dec 2026): 10 Additional Sealed Barriers (#27–#36)
+
+Extending the original 26-paradigm closed-barrier taxonomy, the Bridge A, Arch 4253, Target B, and Twisted Binary–Ternary Intersection campaigns rigorously sealed 10 additional paradigms:
+
+| # | Paradigm / Attack Family | Exact Proven Obstruction | Reference |
+|---:|---|---|---|
+| 27 | Positive resampling / importance sampling / $\mathbb{Q}$-supermartingales | Universal minimax $\inf_Q \max_a (w_a / Q_a) \ge L_n$; $B$-bit Markov spectral invariance $\rho = 0.915451$ | Module #92 |
+| 28 | Fixed-memory & growing-memory adversarial-high-carry relaxations | 2-bit $2^m \mid 15\cdot 3^r + 1$ ($17/16$, $H=0$) and stronger 1-bit $2^m \mid 27\cdot 3^r + 13$ ($5/4$, $H=0$) for all $m \ge 3$ | Module #90 |
+| 29 | Finite mod-$2^p 3^r$ Lyapunov gauges & 2D local product-gauge tensors | $-9/19 \in \mathbb{Z}_2 \cap \mathbb{Z}_3$ satisfies both $2$-adic and mod-$3$ constraints for all $p, r \ge 1$; 2D product-gauge $\rho(|\widetilde{V}|) \ge 1.4236$ | Modules #83, #92 |
+| 30 | Carry-free / $\mathbb{F}_2[t]$ algebraic identities | $a = 15$ is period-4 immortal in $\mathbb{F}_2[t]$; $Z_{\mathbb{F}_2[t]}(2^{16}) = 661 > (3/2)^{16}$ | Track B Audit |
+| 31 | Translation-invariant Fourier $L^1$/$L^2$/$L^p$ & CRT overlap on $I_K$ | CRT $L^1$ overlap $J_1 \approx 1.615^K \gg 1.5^K$; uncentered $L^2$ on $\mu^*$ fails via $2(3/4)^2 = 9/8 > 1$ | Track B Audit |
+| 32 | Constructive local transport & cloud cancellation | Isolated-$a_*$ subtree isomorphism; $\overline{D^{\mathrm{sub}}} \ge \frac{1}{6}(\overline{L^{(0)}} + \overline{J}) > 0$ | Track B Audit |
+| 33 | Scalar drift-variance / autocorrelation & 1-cell CA Lyapunov laws | $(6/5,6/5,6/5,5/6,5/6,5/6)$ has product $1$, positive variance, lag-1 corr $+1/3$; 1-cell $6\times 6$ CA has no symmetric Lyapunov law | Module #92 |
+| 34 | $\operatorname{dio}^*$ alone killing all $k$-automatic / linearly recurrent words | Refuted by `RS_100` (Rudin–Shapiro under `0->0000, 1->1000`): 2-automatic, linearly recurrent, in $\{0,100\}^{\mathbb{N}}$, yet $\operatorname{dio}^* = 1.500 < \log_2 3$ | Module #91 Audit |
+| 35 | Direct real Shmerkin–Wu $\times 2, \times 3$ on $A_K \cap B_L$ | Both $A_K/3^K$ and $B_L/2^L$ equidistribute in $\mathbb{R}$ (real dim $1$); fractal dimensions $0.369$ and $0.585$ live in $\mathbb{Z}_3$ and $\mathbb{Z}_2$ respectively | Module #89 Audit |
+| 36 | Uncoupled Hermite–Padé / mod-19 multi-shift / $n$-term $abc$ alone | Mod-19 $\{0,6,10\}$ is an exact bijection with $\{0,100\}^{\mathbb{N}}$ and holds in $\mathbb{F}_2[t]$; Browkin–Brzeziński exponent $2K-1 \ge 3 > 2.7095$ | Modules #79, #92 |

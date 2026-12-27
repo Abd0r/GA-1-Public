@@ -4,7 +4,7 @@
 
 **Author:** Syed Abdur Rehman Ali (Independent Researcher, India) · `ra2157218@gmail.com` · [ORCID: 0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
 **Toolchain:** Lean 4 (`leanprover/lean4:v4.37.0-rc1`) + Mathlib (`13152f691ca86292b172528f895fe70cfd1b84a2`)  
-**Formalization Status:** **318** audited foundational GA-1 declarations (`lean/GA1/`) + **72** standalone zero-`sorry` Lean 4 modules (`lean/CoEvolutionaryLeash/`), using standard axioms `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
+**Formalization Status:** **318** audited foundational GA-1 declarations (`lean/GA1/`) + **92** standalone zero-`sorry` Lean 4 modules (`lean/CoEvolutionaryLeash/`), totaling **128** audited Lean 4 files using standard axioms `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
 
 ---
 
@@ -26,8 +26,8 @@ Both complete editions are included in [`papers/`](papers/) in Markdown, LaTeX, 
 
 | Edition | Title & Audience | PDF | Markdown | LaTeX Source |
 | :--- | :--- | :--- | :--- | :--- |
-| **Version 1 — Journal / arXiv Edition (15 pp.)** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 71 Machine-Checked Lean 4 Modules* — for number theorists & formal verification researchers | [`GA1_Mahler_Z_Numbers.pdf`](papers/GA1_Mahler_Z_Numbers.pdf) | [`GA1_PAPER.md`](papers/GA1_PAPER.md) | [`GA1_Mahler_Z_Numbers.tex`](papers/GA1_Mahler_Z_Numbers.tex) |
-| **Version 2 — Accessible Companion Edition (15 pp.)** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 71 Machine-Checked Lean 4 Modules* — plain-English intuition, worked examples, full step-by-step proofs, and notation glossary | [`GA1_Mahler_Z_Numbers_Explained.pdf`](papers/GA1_Mahler_Z_Numbers_Explained.pdf) | [`GA1_PAPER_EXPLAINED.md`](papers/GA1_PAPER_EXPLAINED.md) | [`GA1_Mahler_Z_Numbers_Explained.tex`](papers/GA1_Mahler_Z_Numbers_Explained.tex) |
+| **Version 1 — Journal / arXiv Edition** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: Stretched-Exponential Exclusions, Sharp Phase Boundaries, and 92 Machine-Checked Lean 4 Modules* — for number theorists & formal verification researchers | [`GA1_Mahler_Z_Numbers.pdf`](papers/GA1_Mahler_Z_Numbers.pdf) | [`GA1_PAPER.md`](papers/GA1_PAPER.md) | [`GA1_Mahler_Z_Numbers.tex`](papers/GA1_Mahler_Z_Numbers.tex) |
+| **Version 2 — Accessible Companion Edition** | *Co-Evolutionary Symbolic Lattice Annihilators for Mahler's $Z$-Number Problem, Part I: A Self-Contained Guide to 92 Machine-Checked Lean 4 Modules* — plain-English intuition, worked examples, full step-by-step proofs, and notation glossary | [`GA1_Mahler_Z_Numbers_Explained.pdf`](papers/GA1_Mahler_Z_Numbers_Explained.pdf) | [`GA1_PAPER_EXPLAINED.md`](papers/GA1_PAPER_EXPLAINED.md) | [`GA1_Mahler_Z_Numbers_Explained.tex`](papers/GA1_Mahler_Z_Numbers_Explained.tex) |
 
 ---
 
@@ -47,8 +47,8 @@ cd GA-1-Public
 ```
 
 `verify_all.sh` supports three modes:
-- `./verify_all.sh` (or `./verify_all.sh --full`): Runs the zero-`sorry`/zero-`admit`/zero-`native_decide`/zero-custom-`axiom` token audit across all 108 Lean files, fetches the prebuilt Mathlib `.olean` cache (`lake exe cache get`), builds foundational `GA1` (`lake build GA1`), and kernel-checks **all 72** standalone modules in `lean/CoEvolutionaryLeash/`.
-- `./verify_all.sh --quick`: Runs the full token audit + `lake build GA1` + the **9 flagship modules** (`#62`, `#63`, `#65`, `#67`, `#68`, `#69`, `#70`, `#71`, `#72`).
+- `./verify_all.sh` (or `./verify_all.sh --full`): Runs the zero-`sorry`/zero-`admit`/zero-`native_decide`/zero-custom-`axiom` token audit across all 128 Lean files, fetches the prebuilt Mathlib `.olean` cache (`lake exe cache get`), builds foundational `GA1` (`lake build GA1`), and kernel-checks **all 92** standalone modules in `lean/CoEvolutionaryLeash/`.
+- `./verify_all.sh --quick`: Runs the full token audit + `lake build GA1` + the **14 flagship modules** (`#62`, `#63`, `#65`, `#67`, `#68`, `#69`, `#70`, `#71`, `#72`, `#73`, `#89`, `#90`, `#91`, `#92`).
 - `./verify_all.sh --audit-only`: Runs the comment-aware token audit only (no Lean installation required; finishes in < 1 second).
 
 ---
@@ -65,8 +65,12 @@ cd GA-1-Public
 | **Positive-entropy $\Omega_{\mathrm{sparse}}$, density zero, Mahler bridge & 3-adic disjointness** | **PROVEN** | Uncountable positive-entropy ($\ge 1/3$ bit/step) exclusion ($K \ge 2$); power-saving density $\le 4(2^M)^{1/K}$; $K \ge 3 \Rightarrow Z$-number ($\le 9/19 < 1/2$); $\widetilde{E}_K^{(3)} \cap \mathbb{Z} = \emptyset$ | [`PositiveEntropyDensityZeroAndMahlerBridgeTheorems.lean`](lean/CoEvolutionaryLeash/PositiveEntropyDensityZeroAndMahlerBridgeTheorems.lean) (#63) |
 | **Sparse Annihilator Ladder (`geom 1.38`, `geom 1.30`, $\Omega_{\mathrm{staircase}, 2}$, $\Omega_{\mathrm{staircase}, 34}$)** | **PROVEN** | 2-term ($r > 1.3727$) & 34-term height-3 ($r > 1.2905$) zero-log exclusions; pairwise-disjoint full-entropy staircase classes | [`SparseBinomialStaircaseExclusionTheorems.lean`](lean/CoEvolutionaryLeash/SparseBinomialStaircaseExclusionTheorems.lean) (#67), [`SparseFamily129Geom130ExclusionTheorems.lean`](lean/CoEvolutionaryLeash/SparseFamily129Geom130ExclusionTheorems.lean) (#69) |
 | **Stretched-exponential staircases $e_k = \lfloor 2^{k^\beta} \rfloor$ ($\beta > 1/2$) & $2^{A\sqrt{k}}$** | **PROVEN** | **Strictly beats Schlickewei's 1977 $p$-adic Subspace Theorem** ($e_{k+1}/e_k \to 1$): Co-Evolving $\ell_1$-Ball Symbolic Lattice Annihilator (#68) + **zero-`hgrow` end-to-end unconditional exclusion** of concrete strictly convex $\beta=3/4$ sequence `e_stretched` and its $\{K, K+1\}$ gap-word orbits with constructive non-vacuity witness (#72) | [`CoEvolvingL1BallStretchedExpExclusionTheorems.lean`](lean/CoEvolutionaryLeash/CoEvolvingL1BallStretchedExpExclusionTheorems.lean) (#68), [`UnconditionalStretchedExpEndToEndTheorems.lean`](lean/CoEvolutionaryLeash/UnconditionalStretchedExpEndToEndTheorems.lean) (#72) |
-| **Sharp obstruction map ($\beta = 1/2$ tightness, state-entropy, sharp duality, degree-$d$ collapse)** | **PROVEN** | Petridis–Plünnecke–Ruzsa tightness of $\beta = 1/2$, Theorem 1B late-block state-entropy obstruction, exact $D_{\mathrm{lin}}/D_{\mathrm{chord}}$, Law 72 §4 no-splitting, Exact Sharp Duality Identity, and 26 closed barrier paradigms | [`ImpossibilityBarriersAndCapacityTheorems.lean`](lean/CoEvolutionaryLeash/ImpossibilityBarriersAndCapacityTheorems.lean) (#64), [`StateEntropyObstructionAndReciprocityTheorems.lean`](lean/CoEvolutionaryLeash/StateEntropyObstructionAndReciprocityTheorems.lean) (#70), [`PigeonholeComplexityDualityAndDegreeDCollapseTheorems.lean`](lean/CoEvolutionaryLeash/PigeonholeComplexityDualityAndDegreeDCollapseTheorems.lean) (#71) |
-| **Remaining 50/50 Wall ($\beta \le 1/2$, shift-invariant positive entropy)** | **OPEN** | **One-way reduction to Mahler $Z$-numbers for all $K \ge 3$ (Module #63; full Mahler $\iff$ unrestricted $Z$-admissible wall $r_t(\varepsilon) < 1/2$)** (also open: `Cubic gap`, `Raw V_sqrt`, Baum–Sweet, Paperfolding) | Open Frontier ([`docs/REMAINING_OBSTRUCTIONS.md`](docs/REMAINING_OBSTRUCTIONS.md)) |
+| **Sharp obstruction map ($\beta = 1/2$ tightness, state-entropy, sharp duality, degree-$d$ collapse)** | **PROVEN** | Petridis–Plünnecke–Ruzsa tightness of $\beta = 1/2$, Theorem 1B late-block state-entropy obstruction, exact $D_{\mathrm{lin}}/D_{\mathrm{chord}}$, Law 72 §4 no-splitting, Exact Sharp Duality Identity, and 36 closed barrier paradigms | [`ImpossibilityBarriersAndCapacityTheorems.lean`](lean/CoEvolutionaryLeash/ImpossibilityBarriersAndCapacityTheorems.lean) (#64), [`StateEntropyObstructionAndReciprocityTheorems.lean`](lean/CoEvolutionaryLeash/StateEntropyObstructionAndReciprocityTheorems.lean) (#70), [`PigeonholeComplexityDualityAndDegreeDCollapseTheorems.lean`](lean/CoEvolutionaryLeash/PigeonholeComplexityDualityAndDegreeDCollapseTheorems.lean) (#71) |
+| **Bidirectional Dedekind $\mathbb{R}_{>0}$ $Z$-number $\leftrightarrow$ $Z$-admissible equivalence** | **PROVEN** | Exact bidirectional equivalence between Mahler $Z$-numbers $\xi \in \mathbb{R}_{>0}$ and $Z$-admissible integer orbits, gap laws, and $\{K,K+1\}$ word-level converse refutation | [`MahlerZAdmissibleEquivalenceTheorems.lean`](lean/CoEvolutionaryLeash/MahlerZAdmissibleEquivalenceTheorems.lean) (#73) |
+| **Bridge A & Arch 4253 Algebraic Cores (15 pure-Lean modules, 651 theorems)** | **PROVEN** | Zero-run $3^{s+1}$ CRT, Hermite–Padé $2^L$-divisibility, periodic-shadowing repulsion, 3D $p$-adic subspace algebraic core, universal Sturmian strict spread $> 1/3$, rank-1 obstruction, $y_0$-free double-sided lock, orbit-lattice spectral gap, drain descent, bi-local carry-shadow, signed-carry greedy core | `BridgeA_*.lean` (#74–#77), `Arch4253*.lean` (#78–#88) ([inventory](docs/MODULES_72_TO_92_INVENTORY.md)) |
+| **Twisted Binary–Ternary Intersection, High-Bit Zero-Wall & Target B** | **PROVEN** | 4-line exact bounds $(3/2)^m \le |W_m| < 3(3/2)^m$; exact collapse $Y_n \in A_{K_n} \cap B_{L_n}$; integer power-saving dim gap $19/289$; finite-scale elimination ($I_K = \emptyset \implies$ no immortal $a < 2^K$); high-bit zero-wall $S(2^m, m+L) \le \mu^*(K,L)N(m-K)$; Target B transfer $16 L_{n+1} = 15 L_n + 6 D_n$, interior contraction $5\cdot 15^4 < 4\cdot 16^4$, and 2-adic Hensel defeat phases | [`TwistedBinaryTernaryIntersectionTheorems.lean`](lean/CoEvolutionaryLeash/TwistedBinaryTernaryIntersectionTheorems.lean) (#89), [`HighBitZeroWallAndTargetBTheorems.lean`](lean/CoEvolutionaryLeash/HighBitZeroWallAndTargetBTheorems.lean) (#90) |
+| **Beyond-Sturmian $\operatorname{dio}^* \le \log_2 3$, Exact LCP, $6\times 6$ Tensor, Adaptive $\mathbb{Q}$ & Triple-Shift** | **PROVEN** | Exact $2^L \mid (Y_s - Y_r) \iff d[r:r+L] = d[s:s+L]$; master bound $2^{L+s} < (a+1)3^s$ killing all $(13/8)$-stammering (3-letter AR/Tribonacci) & $(8/5)$-stammering (1-hole Toeplitz, `11`-free binary substitutions); $6\times 6$ bijective two-prime tensor; odd-character mod-8 Kronecker transition; mod-19 triple-shift confinement; positive-resampling minimax; Adaptive $\mathbb{Q}$ Radon–Nikodym identity | [`BeyondSturmianDioAndLCPTheorems.lean`](lean/CoEvolutionaryLeash/BeyondSturmianDioAndLCPTheorems.lean) (#91), [`TwoPrimeTensorAdaptiveQAndOddCharTheorems.lean`](lean/CoEvolutionaryLeash/TwoPrimeTensorAdaptiveQAndOddCharTheorems.lean) (#92) |
+| **Remaining Open Frontier (Full Mahler $Z$-Number Conjecture)** | **OPEN** | Two surviving single-orbit regimes: (i) dense bounded-return $\{0,100\}^{\mathbb{N}}$ ($\operatorname{dio}^* \le \log_2 3$, $p_d(n) \ge 1.7095n$, sub-critical dim-sum $0.8994 < 1$); (ii) zero-density sparse output with unbounded ones per $[N, 1.585N)$. Equivalent to proving $I_K = \emptyset$ for infinitely many $K$ or Target B $\liminf_N \max_{[N,10N]} D_n^{\mathrm{pop}}(1/4) \le 0$. | Open Frontier ([`docs/REMAINING_OBSTRUCTIONS.md`](docs/REMAINING_OBSTRUCTIONS.md)) |
 
 ---
 
@@ -90,14 +94,15 @@ GA-1-Public/
 │   ├── lake-manifest.json     # Pinned Mathlib rev 13152f691ca86292b172528f895fe70cfd1b84a2
 │   ├── GA1.lean               # Root import for Foundational GA-1
 │   ├── GA1/                   # 35 foundational GA-1 Lean 4 modules (Laws 23–73, 318 audited decls)
-│   └── CoEvolutionaryLeash/   # 72 standalone zero-sorry Lean 4 modules (Rounds 1–42)
+│   └── CoEvolutionaryLeash/   # 92 standalone zero-sorry Lean 4 modules (Rounds 1–42 + Bridge A + Arch 4253 + Twisted Intersection / Target B)
 ├── docs/
 │   ├── CO_EVOLUTIONARY_LEASH.md      # Research architecture & round-by-round breakthroughs
 │   ├── LEASH_PROOF_CHAIN.md          # Kernel-verified dependency DAG & theorem ledger
 │   ├── UNIVERSAL_COVERAGE.md         # Master coverage matrix across itinerary classes
-│   ├── LEASH_BARRIER_ANALYSIS.md     # 26-paradigm closed-barrier taxonomy
+│   ├── LEASH_BARRIER_ANALYSIS.md     # Closed-barrier taxonomy (original 26 + 10 Track B / Twisted Intersection barriers)
 │   ├── LEASH_COUNTEREXAMPLES.md      # Exact witnesses, counterexamples & sharp tightness constructions
-│   └── REMAINING_OBSTRUCTIONS.md     # Exact map of the open 50/50 wall below β = 1/2
+│   ├── REMAINING_OBSTRUCTIONS.md     # Exact map of the open frontier (50/50 wall, Model (a) & Model (b'))
+│   └── MODULES_72_TO_92_INVENTORY.md # Complete inventory of Modules #72–#92 (Bridge A, Arch 4253, Twisted Intersection, Target B)
 └── .github/workflows/
     └── verify.yml             # GitHub Actions CI for token audit & Lean 4 verification
 ```
@@ -114,7 +119,7 @@ If you build on this formalization or research framework, please cite:
   title        = {Grounding Algebra 1 (GA-1): Tri-Adic Structure, Symbolic Lattice Annihilators, and Sharp Obstruction Map of Mahler's Z-Number Problem},
   year         = {2026},
   howpublished = {\url{https://github.com/Abd0r/GA-1-Public}},
-  note         = {Lean 4 + Mathlib formalization (318 foundational declarations + 72 standalone modules)}
+  note         = {Lean 4 + Mathlib formalization (318 foundational declarations + 92 standalone modules)}
 }
 ```
 
