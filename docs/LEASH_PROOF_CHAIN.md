@@ -537,15 +537,15 @@ cd lean && \
 | :--- | :--- | :--- | :--- |
 | **Section 1a (Shifted Rep. `ℕ`)** | `shifted_repetition_seed_lower_bound_nat` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1b (Shifted Rep. `ℝ`)** | `shifted_repetition_seed_lower_bound` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
-| **Section 1c (Unified $\operatorname{dio} > \log_2 3$)** | `diophantine_exponent_gt_log2_three_no_positive_orbit` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
+| **Section 1c (Unified $\mathrm{dio} > \log_2 3$)** | `diophantine_exponent_gt_log2_three_no_positive_orbit` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1d (Prefix Rep. Cor.)** | `prefix_repetition_gt_log2_three_no_positive_orbit` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1e (TM Bit Bounds)** | `tmBit_le_one`, `tmBit_zero`, `tmBit_two_mul`, `tmBit_two_mul_add_one`, `tmBit_pair_sum` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1f (TM Block Sym.)** | `tmBit_mul_two_pow_add`, `tmBit_prefix_five_thirds` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1g (TM Gap Closed Form)** | `tmGapEps_le_one`, `tmGapT_even`, `tmGapT_odd` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
-| **Section 1h (TM $\operatorname{dio} \ge 5/3$)** | `thueMorse_gap_word_dio_ge_five_thirds` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
+| **Section 1h (TM $\mathrm{dio} \ge 5/3$)** | `thueMorse_gap_word_dio_ge_five_thirds` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1i (TM Pos. Excl.)** | `thueMorse_gap_no_positive_orbit` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1j (Trib. Prefix Sq. & $> 2$)** | `tribWord_prefix_square`, `tribWord_prefix_gt_two` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
-| **Section 1k (Trib. $\operatorname{dio} \ge 2$)** | `tribGap_word_dio_ge_two` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
+| **Section 1k (Trib. $\mathrm{dio} \ge 2$)** | `tribGap_word_dio_ge_two` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 1l (Trib. Pos. Excl.)** | `tribGap_no_positive_orbit` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 2a (Prod = Poly)** | `tmProd_eq_tmPoly` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
 | **Section 2b (Height-1 Padé Id.)** | `tmProd_pade_identity` | `PROVEN` | `[propext, Classical.choice, Quot.sound]` |
