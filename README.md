@@ -4,7 +4,7 @@
 
 **Author:** Syed Abdur Rehman Ali (Independent Researcher, India) · `ra2157218@gmail.com` · [ORCID: 0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)  
 **Toolchain:** Lean 4 (`leanprover/lean4:v4.37.0-rc1`) + Mathlib (`13152f691ca86292b172528f895fe70cfd1b84a2`)  
-**Formalization Status:** **318** audited foundational GA-1 declarations (`lean/GA1/`) + **93** standalone zero-`sorry` Lean 4 modules (`lean/CoEvolutionaryLeash/`), totaling **129** audited Lean 4 files using standard axioms `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
+**Formalization Status:** **318** audited foundational GA-1 declarations (`lean/GA1/`) + **95** standalone zero-`sorry` Lean 4 modules (`lean/CoEvolutionaryLeash/`), totaling **131** audited Lean 4 files using standard axioms `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms).
 
 ---
 
@@ -47,8 +47,8 @@ cd GA-1-Public
 ```
 
 `verify_all.sh` supports three modes:
-- `./verify_all.sh` (or `./verify_all.sh --full`): Runs the zero-`sorry`/zero-`admit`/zero-`native_decide`/zero-custom-`axiom` token audit across all 129 Lean files, fetches the prebuilt Mathlib `.olean` cache (`lake exe cache get`), builds foundational `GA1` (`lake build GA1`), and kernel-checks **all 93** standalone modules in `lean/CoEvolutionaryLeash/`.
-- `./verify_all.sh --quick`: Runs the full token audit + `lake build GA1` + the **15 flagship modules** (`#62`, `#63`, `#65`, `#67`, `#68`, `#69`, `#70`, `#71`, `#72`, `#73`, `#89`, `#90`, `#91`, `#92`, `#93`).
+- `./verify_all.sh` (or `./verify_all.sh --full`): Runs the zero-`sorry`/zero-`admit`/zero-`native_decide`/zero-custom-`axiom` token audit across all 131 Lean files, fetches the prebuilt Mathlib `.olean` cache (`lake exe cache get`), builds foundational `GA1` (`lake build GA1`), and kernel-checks **all 95** standalone modules in `lean/CoEvolutionaryLeash/`.
+- `./verify_all.sh --quick`: Runs the full token audit + `lake build GA1` + the **17 flagship modules** (`#62`, `#63`, `#65`, `#67`, `#68`, `#69`, `#70`, `#71`, `#72`, `#73`, `#89`, `#90`, `#91`, `#92`, `#93`, `#94`, `#95`).
 - `./verify_all.sh --audit-only`: Runs the comment-aware token audit only (no Lean installation required; finishes in < 1 second).
 
 ---
@@ -71,7 +71,8 @@ cd GA-1-Public
 | **Twisted Binary–Ternary Intersection, High-Bit Zero-Wall & Target B** | **PROVEN** | 4-line exact bounds $(3/2)^m \le \lvert W_m \rvert < 3(3/2)^m$; exact collapse $Y_n \in A_{K_n} \cap B_{L_n}$; integer power-saving dim gap $19/289$; finite-scale elimination ($I_K = \emptyset \implies$ no immortal $a < 2^K$); high-bit zero-wall $S(2^m, m+L) \le \mu^{\ast}(K,L)N(m-K)$; Target B transfer $16 L_{n+1} = 15 L_n + 6 D_n$, interior contraction $5\cdot 15^4 < 4\cdot 16^4$, and 2-adic Hensel defeat phases | [`TwistedBinaryTernaryIntersectionTheorems.lean`](lean/CoEvolutionaryLeash/TwistedBinaryTernaryIntersectionTheorems.lean) (#89), [`HighBitZeroWallAndTargetBTheorems.lean`](lean/CoEvolutionaryLeash/HighBitZeroWallAndTargetBTheorems.lean) (#90) |
 | **Beyond-Sturmian $\mathrm{dio}^{\ast} \le \log_2 3$, Exact LCP, $6\times 6$ Tensor, Adaptive $\mathbb{Q}$ & Triple-Shift** | **PROVEN** | Exact $2^L \mid (Y_s - Y_r) \iff d[r:r+L] = d[s:s+L]$; master bound $2^{L+s} < (a+1)3^s$ killing all $(13/8)$-stammering and $(8/5)$-stammering orbits *(paper-level combinatorial corollary: eliminates 3-letter AR/Tribonacci, 1-hole Toeplitz / paperfolding, and `11`-free binary substitution fixed points)*; $6\times 6$ bijective two-prime tensor; odd-character mod-8 Kronecker transition; mod-19 triple-shift confinement; positive-resampling minimax; Adaptive $\mathbb{Q}$ Radon–Nikodym identity | [`BeyondSturmianDioAndLCPTheorems.lean`](lean/CoEvolutionaryLeash/BeyondSturmianDioAndLCPTheorems.lean) (#91), [`TwoPrimeTensorAdaptiveQAndOddCharTheorems.lean`](lean/CoEvolutionaryLeash/TwoPrimeTensorAdaptiveQAndOddCharTheorems.lean) (#92) |
 | **End-to-End Track B & Target B $\implies$ Full Mahler Reductions** | **PROVEN** | Unconditional Lean 4 proofs that **Target 1** ($I_K = \emptyset\ \forall K \ge K_0$), **Target 2** ($I_K = \emptyset$ for infinitely many $K$), **Target 4** (no infinite $T$-orbit in $\bigcup_K I_K$), and **Target B** ($\liminf_N \max_{[N, 10N]} D_n^{\mathrm{pop}}(1/4) \le 0$, via global transfer $2 L_{\mathrm{int}}(n+1) = 15 L_{\mathrm{int}}(n) + 3 D_{\mathrm{int}}(n)$, $L_{\mathrm{int}}(n) \le 10^n$, and immortal window spike) each imply **no immortal positive integer orbit exists** | [`TrackBAndTargetBMahlerReductionTheorems.lean`](lean/CoEvolutionaryLeash/TrackBAndTargetBMahlerReductionTheorems.lean) (#93) |
-| **Remaining Open Frontier (Full Mahler $Z$-Number Conjecture)** | **OPEN** | Two surviving single-orbit regimes: (i) dense bounded-return $\{0,100\}^{\mathbb{N}}$ ($\mathrm{dio}^{\ast} \le \log_2 3$, $p_d(n) \ge 1.7095n$, sub-critical dim-sum $0.8994 < 1$); (ii) zero-density sparse output with unbounded ones per $[N, 1.585N)$. Proving any of Targets 1, 2, 4, or Target B closes full Mahler (kernel-verified in Module #93). | Open Frontier ([`docs/REMAINING_OBSTRUCTIONS.md`](docs/REMAINING_OBSTRUCTIONS.md)) |
+| **Monomial Universality, Baum–Sweet, `RS_100` & General Rudin–Shapiro $\mathrm{Sym}^2$ Mahler Exclusions** | **PROVEN** | Zero Subspace Theorem / zero Adamczewski–Faverjon / zero `Padic` / zero `native_decide`: general **Monomial Universality Theorem** ($\det A(z) = c \cdot z^{md}$, $c \neq 0$, giving $N_A = 0$ + sharpness counterexample); unconditional exclusion of **Baum–Sweet** ($1, K_0(2/3), K_1(2/3)$ 2-adic linear independence via $d=14, B=84$ `ZMod 7` Cramer certificate, $2^{84} > 3^{48}$); unconditional exclusion of **General Rudin–Shapiro** and the dense-regime benchmark **`RS_100`** ($4$-dilated $\{0,100\}^{\mathbb{N}}$ word via all-truncated $m=3$ system $(E, R, T)$, $d=16, B=96$ `ZMod 7` Cramer certificate, $2^{96} > 3^{60}$) from ALL positive & $\mathbb{Z}_{(2)}$-rational $3/2$-orbits | [`BaumSweetSym2MahlerExclusionTheorems.lean`](lean/CoEvolutionaryLeash/BaumSweetSym2MahlerExclusionTheorems.lean) (#94), [`RudinShapiro100AndGeneralRSSym2MahlerExclusionTheorems.lean`](lean/CoEvolutionaryLeash/RudinShapiro100AndGeneralRSSym2MahlerExclusionTheorems.lean) (#95) |
+| **Remaining Open Frontier (Full Mahler $Z$-Number Conjecture)** | **OPEN** | Two surviving single-orbit regimes: (i) dense bounded-return $\{0,100\}^{\mathbb{N}}$ ($\mathrm{dio}^{\ast} \le \log_2 3$, $p_d(n) \ge 1.7095n$, sub-critical dim-sum $0.8994 < 1$, with Baum–Sweet, `RS_100` & General RS now eliminated); (ii) zero-density sparse output with unbounded ones per $[N, 1.585N)$. Proving any of Targets 1, 2, 4, or Target B closes full Mahler (kernel-verified in Module #93). | Open Frontier ([`docs/REMAINING_OBSTRUCTIONS.md`](docs/REMAINING_OBSTRUCTIONS.md)) |
 
 ---
 
@@ -95,7 +96,7 @@ GA-1-Public/
 │   ├── lake-manifest.json     # Pinned Mathlib rev 13152f691ca86292b172528f895fe70cfd1b84a2
 │   ├── GA1.lean               # Root import for Foundational GA-1
 │   ├── GA1/                   # 35 foundational GA-1 Lean 4 modules (Laws 23–73, 318 audited decls)
-│   └── CoEvolutionaryLeash/   # 93 standalone zero-sorry Lean 4 modules (Rounds 1–42 + Bridge A + Arch 4253 + Twisted Intersection / Target B)
+│   └── CoEvolutionaryLeash/   # 95 standalone zero-sorry Lean 4 modules (Rounds 1–42 + Bridge A + Arch 4253 + Twisted Intersection / Target B + Sym^2 Exclusions)
 ├── docs/
 │   ├── CO_EVOLUTIONARY_LEASH.md      # Research architecture & round-by-round breakthroughs
 │   ├── LEASH_PROOF_CHAIN.md          # Kernel-verified dependency DAG & theorem ledger
@@ -120,7 +121,7 @@ If you build on this formalization or research framework, please cite:
   title        = {Grounding Algebra 1 (GA-1): Tri-Adic Structure, Symbolic Lattice Annihilators, and Sharp Obstruction Map of Mahler's Z-Number Problem},
   year         = {2026},
   howpublished = {\url{https://github.com/Abd0r/GA-1-Public}},
-  note         = {Lean 4 + Mathlib formalization (318 foundational declarations + 93 standalone modules)}
+  note         = {Lean 4 + Mathlib formalization (318 foundational declarations + 95 standalone modules)}
 }
 ```
 
